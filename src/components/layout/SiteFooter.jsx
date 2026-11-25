@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom'
+import { RouteNavLink } from '../ui/RouteLink'
 import Icon from '../ui/Icon'
 import { toTelHref, toWhatsAppHref } from '../../utils/phone'
 
@@ -70,13 +71,13 @@ function SiteFooter({ brand, contactPage, legalItems, schedule }) {
                 <NavLink to="/#galeria">Galería</NavLink>
               </li>
               <li>
-                <NavLink to="/equipo">Equipo</NavLink>
+                <RouteNavLink to="/equipo">Equipo</RouteNavLink>
               </li>
               <li>
-                <NavLink to="/tarifas-horarios">Tarifas y horarios</NavLink>
+                <RouteNavLink to="/tarifas-horarios">Tarifas y horarios</RouteNavLink>
               </li>
               <li>
-                <NavLink to="/contacto">Contacto</NavLink>
+                <RouteNavLink to="/contacto">Contacto</RouteNavLink>
               </li>
             </ul>
           </section>

@@ -11,6 +11,10 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  /* Al abrir un overlay bloqueamos el scroll del body: sin gutter estable la
+     barra desaparece y toda la página salta ~15px. */
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--ink-600) var(--ink-950);
   /* El header es fijo: todo scroll por ancla/foco/target debe librarse de él. */
   scroll-padding-top: calc(var(--header-h) + 1rem);
 }
@@ -327,17 +331,19 @@ h1.section-head__title {
 }
 
 /* Reveal on scroll --------------------------------------------------------
-   Content is visible by default (SSR / no-JS). The `.js` class is added to
-   <html> by an inline script before paint, and only then do items start
-   hidden. prefers-reduced-motion keeps everything visible.
+   El contenido está visible por defecto (SSR, sin JS, moviendo el HTML a mano).
+   Solo cuando el navegador confirma que hay scripting se aplica el estado
+   inicial oculto: así no hace falta ni una clase `.js` puesta por un script
+   inline (y por tanto la CSP puede prescindir de 'unsafe-inline').
+   prefers-reduced-motion deja todo visible.
 --------------------------------------------------------------------------- */
 
 .reveal {
   opacity: 1;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .js .reveal {
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal {
     opacity: 0;
     transform: translateY(22px);
     transition:
@@ -347,7 +353,7 @@ h1.section-head__title {
     will-change: opacity, transform;
   }
 
-  .js .reveal.is-visible {
+  .reveal.is-visible {
     opacity: 1;
     transform: none;
   }
@@ -371,4 +377,57 @@ h1.section-head__title {
   width: 1px;
   height: 1px;
   pointer-events: none;
+}
+
+/* ============================================================================
+   Modern platform layer
+   Donde el navegador no soporta la propiedad, la declaración se ignora y se
+   conserva el comportamiento anterior: no hay nada que detectar a mano.
+   ========================================================================== */
+
+/* Títulares sin palabras huérfanas; párrafos sin líneas viudas.
+   balance en bloques cortos (títulos), pretty en texto corrido. */
+h1,
+h2,
+h3,
+h4,
+.section-head__title {
+  text-wrap: balance;
+}
+
+p,
+li,
+blockquote,
+figcaption {
+  text-wrap: pretty;
+}
+
+/* --- View Transitions entre rutas --------------------------------------- */
+/* El header y el flotante de contacto no cambian al navegar: se sacan del
+   snapshot de la raíz para que no parpadeen en el cross-fade. */
+.site-header {
+  view-transition-name: site-header;
+}
+
+.contact-float {
+  view-transition-name: site-contact;
+}
+
+.contact-float__bar {
+  view-transition-name: site-contact-bar;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 220ms;
+    animation-timing-function: var(--ease-out);
+  }
+}
+
+/* Un email o un teléfono larguísimo no debe reventar el layout. */
+.field input,
+.field textarea,
+.footer__contact a {
+  overflow-wrap: break-word;
 }

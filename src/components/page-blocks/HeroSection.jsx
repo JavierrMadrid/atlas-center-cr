@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom'
 import BorderGlow from '../ui/BorderGlow'
+import { RouteLink } from '../ui/RouteLink'
 import Icon from '../ui/Icon'
 import SplitFlapText from '../ui/SplitFlapText'
 import { HERO_IMAGE_ALT, HERO_IMAGE_SRC } from '../../config/media'
@@ -45,16 +45,19 @@ function HeroSection({ brand }) {
           </h1>
           <p className="hero__text">{brand.heroSubtext || HERO_SUBTEXT}</p>
           <div className="hero__actions">
-            <Link
+            <RouteLink
               className="btn btn--primary"
               to={brand.primaryActionTarget || '/#entrenamientos'}
             >
               <Icon name="arrowRight" size={16} className="btn__icon" />
               {brand.primaryActionLabel || 'Ver entrenamientos'}
-            </Link>
-            <Link className="btn btn--ghost" to={brand.secondaryActionTarget || '/tarifas-horarios'}>
+            </RouteLink>
+            <RouteLink
+              className="btn btn--ghost"
+              to={brand.secondaryActionTarget || '/tarifas-horarios'}
+            >
               {brand.secondaryActionLabel || 'Consulta tarifas'}
-            </Link>
+            </RouteLink>
           </div>
         </div>
 

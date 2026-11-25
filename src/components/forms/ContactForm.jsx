@@ -230,6 +230,7 @@ function ContactForm({ formspreeEndpoint, minSubmitDelayMs = DEFAULT_MIN_SUBMIT_
           value={formData.name}
           onChange={handleChange}
           autoComplete="name"
+          enterKeyHint="next"
           required
           {...fieldProps('name')}
         />
@@ -249,6 +250,7 @@ function ContactForm({ formspreeEndpoint, minSubmitDelayMs = DEFAULT_MIN_SUBMIT_
           onChange={handleChange}
           autoComplete="email"
           inputMode="email"
+          enterKeyHint="next"
           required
           {...fieldProps('email')}
         />
@@ -268,6 +270,7 @@ function ContactForm({ formspreeEndpoint, minSubmitDelayMs = DEFAULT_MIN_SUBMIT_
           onChange={handleChange}
           autoComplete="tel"
           inputMode="tel"
+          enterKeyHint="next"
           {...fieldProps('phone')}
         />
         {errors.phone ? (
@@ -282,6 +285,7 @@ function ContactForm({ formspreeEndpoint, minSubmitDelayMs = DEFAULT_MIN_SUBMIT_
         <textarea
           name="message"
           rows={5}
+          enterKeyHint="send"
           value={formData.message}
           onChange={handleChange}
           required

@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Icon from '../ui/Icon'
 import SectionHeading from '../ui/SectionHeading'
-import { useFocusTrap } from '../../utils/useFocusTrap'
 
 function PricingScheduleSection({
   pricingPlans,
@@ -14,20 +13,36 @@ function PricingScheduleSection({
 }) {
   const [lightbox, setLightbox] = useState(null)
   const lightboxRef = useRef(null)
-  const lightboxCloseRef = useRef(null)
-  const lightboxTriggerRef = useRef(null)
 
   const closeLightbox = () => setLightbox(null)
 
   // Los títulos de grupo deben quedar justo debajo del encabezado de la sección.
   const GroupTitle = headingLevel === 'h1' ? 'h2' : 'h3'
 
-  useFocusTrap(lightboxRef, {
-    active: Boolean(lightbox),
-    onClose: closeLightbox,
-    initialFocusRef: lightboxCloseRef,
-    restoreFocusRef: lightboxTriggerRef,
-  })
+  // <dialog> + showModal(): top layer, fondo inerte, Esc y devolución del foco
+  // los pone el navegador. Solo sincronizamos el estado de React con el cierre
+  // nativo (Esc) para no quedarnos con un diálogo cerrado en el árbol.
+  useEffect(() => {
+    const dialog = lightboxRef.current
+
+    if (!dialog || !lightbox) {
+      return undefined
+    }
+
+    if (!dialog.open) {
+      dialog.showModal()
+    }
+
+    const handleClose = () => closeLightbox()
+    dialog.addEventListener('close', handleClose)
+
+    return () => {
+      dialog.removeEventListener('close', handleClose)
+      if (dialog.open) {
+        dialog.close()
+      }
+    }
+  }, [lightbox])
 
   const normalizePlanName = (name) =>
     name
@@ -64,20 +79,21 @@ function PricingScheduleSection({
   return (
     <>
       {lightbox && (
-        <div
+        <dialog
           ref={lightboxRef}
           className="lightbox"
-          role="dialog"
-          aria-modal="true"
           aria-label={lightbox.alt}
-          onClick={closeLightbox}
+          // El clic en la zona oscura (el propio <dialog>, no sus hijos) cierra.
+          onClick={(event) => {
+            if (event.target === lightboxRef.current) closeLightbox()
+          }}
         >
           <button
-            ref={lightboxCloseRef}
             type="button"
             className="lightbox__close"
             onClick={closeLightbox}
             aria-label="Cerrar"
+            autoFocus
           >
             <Icon name="close" size={20} />
           </button>
@@ -87,9 +103,8 @@ function PricingScheduleSection({
             width="1200"
             height="1800"
             decoding="async"
-            onClick={(event) => event.stopPropagation()}
           />
-        </div>
+        </dialog>
       )}
 
       <section id="tarifas-horarios" className="section">
@@ -124,10 +139,9 @@ function PricingScheduleSection({
                             key={plan.name}
                             type="button"
                             className="price-card price-card--image"
-                            onClick={(event) => {
-                              lightboxTriggerRef.current = event.currentTarget
+                                            onClick={() =>
                               setLightbox({ src: plan.imageSrc, alt: `Tarifa ${planLabel}` })
-                            }}
+                            }
                             aria-label={`Ver tarifa ${planLabel} en grande`}
                           >
                             <img

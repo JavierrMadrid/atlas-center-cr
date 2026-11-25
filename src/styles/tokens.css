@@ -5,6 +5,13 @@
    ========================================================================== */
 
 :root {
+  /* El sitio es oscuro: sin esto el navegador pinta scrollbars, <select>,
+     autofill y checkboxes en claro. Una sola declaración, todo el UI nativo. */
+  color-scheme: dark;
+
+  /* Acento nativo (checkbox del consentimiento, radios, progress, etc.) */
+  accent-color: var(--accent-400);
+
   /* Typography ------------------------------------------------------------ */
   --font-display: 'Bebas Neue', 'Arial Narrow', Impact, sans-serif;
   --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -108,9 +115,8 @@
   --z-raised: 1;
   --z-contact: 25;
   --z-header: 30;
-  --z-backdrop: 39;
-  --z-drawer: 40;
-  --z-lightbox: 60;
+  /* Los overlays (menú, lightbox, perfil) viven en el top layer del navegador:
+     no necesitan z-index propio. */
 
   /* Motion ---------------------------------------------------------------- */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);

@@ -130,18 +130,14 @@
   display: none;
 }
 
-.site-header__menu-backdrop,
-.site-header__menu-close {
-  display: none;
-}
-
-.site-header__menu-social,
-.site-header__menu-cta {
-  display: none;
-}
-
-.site-header__menu-shell {
-  display: contents;
+/* Cajón cerrado = dialog cerrado: el user agent ya aplica display:none sobre
+   el elemento y TODOS sus hijos, así que no hace falta ocultar nada a mano ni
+   preocuparse por el orden de tabulación. */
+.site-header__drawer {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
 }
 
 /* ============================================================================
@@ -334,50 +330,55 @@
     height: 22px;
   }
 
-  .site-header__menu-backdrop {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: var(--z-backdrop);
-    background: rgba(5, 6, 7, 0.5);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--dur) var(--ease-out);
-  }
-
-  .site-header--menu-open .site-header__menu-backdrop {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .site-header__menu-shell {
+  .site-header__drawer[open] {
     display: flex;
     flex-direction: column;
     position: fixed;
-    top: 0;
-    right: 0;
-    z-index: var(--z-drawer);
+    inset-block: 0;
+    /* El user agent deja left:0 en dialog:modal; con left+right+width el
+       navegador ignora right y el cajón se anclaría a la izquierda. */
+    inset-inline-start: auto;
+    inset-inline-end: 0;
     width: min(84vw, 360px);
+    max-width: none;
+    max-height: none;
     height: 100dvh;
+    margin: 0;
     padding: var(--space-5);
-    background: linear-gradient(170deg, var(--ink-900), var(--ink-950));
+    border: 0;
     border-left: 1px solid var(--border);
-    transform: translateX(100%);
-    /* Sin visibility el cajón cerrado sigue tabulable y expuesto al AT. */
-    visibility: hidden;
-    transition:
-      transform var(--dur) var(--ease-out),
-      visibility 0s linear var(--dur);
+    background: linear-gradient(170deg, var(--ink-900), var(--ink-950));
+    color: var(--text);
     overflow-y: auto;
     overscroll-behavior: contain;
+    translate: 0 0;
+    transition:
+      translate var(--dur) var(--ease-out),
+      display var(--dur) allow-discrete,
+      overlay var(--dur) allow-discrete;
   }
 
-  .site-header--menu-open .site-header__menu-shell {
-    transform: translateX(0);
-    visibility: visible;
+  /* Entrada deslizando desde el borde derecho. Donde no hay @starting-style
+     el cajón aparece ya colocado: mismo resultado, sin animación. */
+  @starting-style {
+    .site-header__drawer[open] {
+      translate: 100% 0;
+    }
+  }
+
+  .site-header__drawer::backdrop {
+    background: rgba(5, 6, 7, 0.5);
+    opacity: 1;
     transition:
-      transform var(--dur) var(--ease-out),
-      visibility 0s;
+      opacity var(--dur) var(--ease-out),
+      display var(--dur) allow-discrete,
+      overlay var(--dur) allow-discrete;
+  }
+
+  @starting-style {
+    .site-header__drawer[open]::backdrop {
+      opacity: 0;
+    }
   }
 
   .site-header__menu-close {

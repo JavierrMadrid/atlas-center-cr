@@ -504,6 +504,22 @@
 .field textarea {
   resize: vertical;
   min-height: 120px;
+  /* La caja crece con el texto hasta un techo razonable. Donde no exista
+     field-sizing se queda el rows={5} del markup y el resize manual. */
+  field-sizing: content;
+  max-height: 22rem;
+  overflow-y: auto;
+}
+
+/* El autofill del navegador pinta un amarillo ilegible sobre tema oscuro.
+   inset box-shadow es la única forma de repintar el fondo sin perder el texto. */
+.field input:autofill,
+.field input:-webkit-autofill,
+.field textarea:autofill,
+.field textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink-100);
+  box-shadow: inset 0 0 0 100px var(--ink-800);
+  caret-color: var(--ink-100);
 }
 
 .field input::placeholder,
@@ -575,15 +591,32 @@
 
 /* Lightbox ----------------------------------------------------------------------------- */
 
+/* <dialog> en modo modal: el navegador lo pone en el top layer y deja el resto
+   del documento inerte. Aquí solo queda el encuadre visual. */
 .lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-lightbox);
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: var(--space-5);
+  border: 0;
+  background: rgba(5, 6, 7, 0.9);
+  color: inherit;
+  cursor: zoom-out;
+  overscroll-behavior: contain;
+}
+
+/* Ojo: display solo con [open]; si se pone a secas, el diálogo cerrado se
+   seguiría viendo porque el autor gana al display:none del user agent. */
+.lightbox[open] {
   display: grid;
   place-items: center;
-  padding: var(--space-5);
-  background: rgba(5, 6, 7, 0.9);
-  cursor: zoom-out;
+}
+
+.lightbox::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .lightbox img {

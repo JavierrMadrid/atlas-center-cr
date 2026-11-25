@@ -6,13 +6,38 @@ import ContactFloating from './components/layout/ContactFloating'
 import RouteSeo from './components/seo/RouteSeo'
 import { localAdminContent } from './config/localAdminContent'
 
-const HomePage = lazy(() => import('./pages/HomePage'))
-const PricingPage = lazy(() => import('./pages/PricingPage'))
-const ContactPage = lazy(() => import('./pages/ContactPage'))
-const TeamPage = lazy(() => import('./pages/TeamPage'))
-const FisioterapiaPage = lazy(() => import('./pages/FisioterapiaPage'))
-const PilatesPage = lazy(() => import('./pages/PilatesPage'))
+// Carga bajo demanda, pero con el mapa a mano: así podemos precargar la ruta
+// antes del clic y que la View Transition tenga contenido que capturar.
+const pageLoaders = {
+  '/': () => import('./pages/HomePage'),
+  '/equipo': () => import('./pages/TeamPage'),
+  '/fisioterapia': () => import('./pages/FisioterapiaPage'),
+  '/pilates': () => import('./pages/PilatesPage'),
+  '/tarifas-horarios': () => import('./pages/PricingPage'),
+  '/contacto': () => import('./pages/ContactPage'),
+}
+
+const HomePage = lazy(pageLoaders['/'])
+const PricingPage = lazy(pageLoaders['/tarifas-horarios'])
+const ContactPage = lazy(pageLoaders['/contacto'])
+const TeamPage = lazy(pageLoaders['/equipo'])
+const FisioterapiaPage = lazy(pageLoaders['/fisioterapia'])
+const PilatesPage = lazy(pageLoaders['/pilates'])
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
+
+const preloadRoute = (pathname) => {
+  const loader = pageLoaders[pathname]
+  if (loader) loader().catch(() => {})
+}
+
+const pathnameOf = (href) => {
+  try {
+    const url = new URL(href, window.location.origin)
+    return url.origin === window.location.origin ? url.pathname.replace(/\/+$/, '') || '/' : null
+  } catch {
+    return null
+  }
+}
 
 const HEADER_OFFSET_PX = 88
 
@@ -71,7 +96,37 @@ function ScrollToHash() {
   return null
 }
 
+// Precarga por intención: cuando el puntero entra en un enlace interno o el
+// foco llega a él, el trozo de esa ruta ya está en caché antes del clic.
+// También en reposo, para que el primer toque en móvil no dependa del hover.
+function useRoutePrefetch() {
+  useEffect(() => {
+    const onIntent = (event) => {
+      const anchor = event.target?.closest?.('a[href]')
+      if (!anchor) return
+      const pathname = pathnameOf(anchor.href)
+      if (pathname) preloadRoute(pathname)
+    }
+
+    document.addEventListener('pointerover', onIntent, { passive: true })
+    document.addEventListener('focusin', onIntent)
+
+    const idle = 'requestIdleCallback' in window
+      ? window.requestIdleCallback(() => Object.values(pageLoaders).forEach((load) => load().catch(() => {})), { timeout: 2500 })
+      : window.setTimeout(() => Object.values(pageLoaders).forEach((load) => load().catch(() => {})), 2000)
+
+    return () => {
+      document.removeEventListener('pointerover', onIntent)
+      document.removeEventListener('focusin', onIntent)
+      if ('cancelIdleCallback' in window) window.cancelIdleCallback(idle)
+      else window.clearTimeout(idle)
+    }
+  }, [])
+}
+
 function App() {
+  useRoutePrefetch()
+
   const { brand, contact, contactPage, legalItems, schedule } = localAdminContent
 
   return (

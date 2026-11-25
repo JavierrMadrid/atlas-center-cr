@@ -7,7 +7,7 @@ import GlowMedia from '../ui/GlowMedia'
 import Icon from '../ui/Icon'
 import Reveal from '../ui/Reveal'
 import SectionHeading from '../ui/SectionHeading'
-import { useFocusTrap } from '../../utils/useFocusTrap'
+
 
 const EMOJI_PATTERNS = [
   /[\u{1F000}-\u{1FAFF}]/gu,
@@ -262,6 +262,31 @@ function TrainersSection({
     setActive({ trainer, rect: trigger.getBoundingClientRect() })
   }
 
+  // El <dialog> tiene que estar abierto antes de medir la tarjeta: con
+  // display:none el rect es 0 y el vuelo saldría dividido por cero. Los
+  // efectos de layout se ejecutan en orden de declaración, así que este va antes.
+  useLayoutEffect(() => {
+    const dialog = modalRef.current
+
+    if (!active || !dialog) {
+      return undefined
+    }
+
+    if (!dialog.open) {
+      dialog.showModal()
+    }
+
+    // Esc lo gestiona el navegador: lo interceptamos para poder animar el cierre.
+    const onCancel = (event) => {
+      event.preventDefault()
+      close()
+    }
+
+    dialog.addEventListener('cancel', onCancel)
+
+    return () => dialog.removeEventListener('cancel', onCancel)
+  }, [active, close])
+
   useLayoutEffect(() => {
     if (!active) {
       flightKeyRef.current = null
@@ -339,13 +364,6 @@ function TrainersSection({
     const timer = window.setTimeout(() => finishClose(), CLOSE_DELAY)
     return () => window.clearTimeout(timer)
   }, [active, settled, finishClose])
-
-  useFocusTrap(modalRef, {
-    active: Boolean(active),
-    onClose: close,
-    initialFocusRef: closeButtonRef,
-    restoreFocusRef: triggerRef,
-  })
 
   const cardStyle = {
     transform: settled ? 'translate(-50%, -50%)' : flightTransform || 'translate(-50%, -50%)',
@@ -494,13 +512,14 @@ function TrainersSection({
 
       {expandOnClick && active && typeof document !== 'undefined'
         ? createPortal(
-            <div
+            <dialog
               ref={modalRef}
               className="trainer-modal"
-              role="dialog"
-              aria-modal="true"
               aria-label={`Perfil de ${active.trainer.name}`}
-              onClick={close}
+              // Solo cierra el clic sobre el fondo (el propio <dialog>).
+              onClick={(event) => {
+                if (event.target === modalRef.current) close()
+              }}
             >
               <button
                 ref={closeButtonRef}
@@ -565,7 +584,7 @@ function TrainersSection({
                   }
                 />
               </div>
-            </div>,
+            </dialog>,
             document.body,
           )
         : null}

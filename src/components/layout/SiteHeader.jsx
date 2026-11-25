@@ -1,8 +1,8 @@
-import { useRef, useState } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import Icon from '../ui/Icon'
+import { RouteNavLink } from '../ui/RouteLink'
 import { toTelHref, toWhatsAppHref } from '../../utils/phone'
-import { useFocusTrap } from '../../utils/useFocusTrap'
 
 const pageLinks = [
   { to: '/', label: 'Inicio', icon: 'home' },
@@ -30,9 +30,7 @@ function SiteHeader({ brandName, brandLogoSrc, phone }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const location = useLocation()
   const [previousPath, setPreviousPath] = useState(location.pathname)
-  const shellRef = useRef(null)
-  const closeButtonRef = useRef(null)
-  const toggleButtonRef = useRef(null)
+  const drawerRef = useRef(null)
 
   const closeMenu = () => setIsMenuOpen(false)
   const toggleMenu = () => setIsMenuOpen((value) => !value)
@@ -42,19 +40,79 @@ function SiteHeader({ brandName, brandLogoSrc, phone }) {
     setIsMenuOpen(false)
   }
 
-  useFocusTrap(shellRef, {
-    active: isMenuOpen,
-    onClose: closeMenu,
-    initialFocusRef: closeButtonRef,
-    restoreFocusRef: toggleButtonRef,
-  })
+  // <dialog> + showModal(): el navegador se encarga del top layer, del fondo
+  // inerte, de Esc y de devolver el foco al botón que lo abrió.
+  useEffect(() => {
+    const dialog = drawerRef.current
+
+    if (!dialog) {
+      return
+    }
+
+    if (isMenuOpen && !dialog.open) {
+      dialog.showModal()
+    }
+
+    if (!isMenuOpen && dialog.open) {
+      dialog.close()
+    }
+  }, [isMenuOpen])
+
+  // Esc: el cierre lo decide el navegador; solo sincronizamos el estado.
+  useEffect(() => {
+    const dialog = drawerRef.current
+
+    if (!dialog) {
+      return undefined
+    }
+
+    const onCancel = (event) => {
+      event.preventDefault()
+      setIsMenuOpen(false)
+    }
+
+    dialog.addEventListener('cancel', onCancel)
+
+    return () => dialog.removeEventListener('cancel', onCancel)
+  }, [])
+
+  // Al pasar a desktop con el cajón abierto, el cajón deja de tener sentido.
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 1101px)')
+    const onChange = (event) => {
+      if (event.matches) {
+        setIsMenuOpen(false)
+      }
+    }
+
+    query.addEventListener('change', onChange)
+
+    return () => query.removeEventListener('change', onChange)
+  }, [])
 
   const telHref = toTelHref(phone)
   const socialLinks = buildSocialLinks(phone)
 
+  const renderLinks = () =>
+    pageLinks.map((link) => (
+      <RouteNavLink
+        key={link.to}
+        className={({ isActive }) =>
+          isActive ? 'site-header__link site-header__link--active' : 'site-header__link'
+        }
+        to={link.to}
+        onClick={closeMenu}
+      >
+        <span className="site-header__link-icon" aria-hidden="true">
+          <Icon name={link.icon} size={20} />
+        </span>
+        <span>{link.label}</span>
+      </RouteNavLink>
+    ))
+
   return (
-    <header className={isMenuOpen ? 'site-header site-header--menu-open' : 'site-header'}>
-      <NavLink className="site-header__brand" to="/" onClick={closeMenu}>
+    <header className="site-header">
+      <RouteNavLink className="site-header__brand" to="/" onClick={closeMenu}>
         {brandLogoSrc ? (
           <img
             className="site-header__brand-icon"
@@ -71,11 +129,54 @@ function SiteHeader({ brandName, brandLogoSrc, phone }) {
           </span>
         )}
         <span>{brandName}</span>
-      </NavLink>
+      </RouteNavLink>
 
-      <div ref={shellRef} className="site-header__menu-shell" id="site-mobile-menu">
+      <nav className="site-header__nav" aria-label="Secciones principales">
+        {renderLinks()}
+      </nav>
+
+      <div className="site-header__right">
+        <nav className="site-header__social" aria-label="Redes sociales">
+          {socialLinks.slice(0, 2).map((link) => (
+            <a
+              key={link.label}
+              className="site-header__social-link"
+              href={link.href}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label={link.label}
+              title={link.label}
+            >
+              <Icon name={link.icon} size={20} />
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      <button
+        type="button"
+        className="site-header__menu-toggle"
+        aria-expanded={isMenuOpen}
+        aria-controls="site-mobile-menu"
+        aria-haspopup="dialog"
+        aria-label={isMenuOpen ? 'Cerrar menú principal' : 'Abrir menú principal'}
+        onClick={toggleMenu}
+      >
+        <Icon name={isMenuOpen ? 'close' : 'menu'} size={22} />
+      </button>
+
+      {/* Menú móvil: en desktop el elemento no se abre y su contenido no existe
+          en el flujo, así que no duplica landmarks para lectores de pantalla. */}
+      <dialog
+        ref={drawerRef}
+        id="site-mobile-menu"
+        className="site-header__drawer"
+        aria-label="Menú principal"
+        onClick={(event) => {
+          if (event.target === drawerRef.current) closeMenu()
+        }}
+      >
         <button
-          ref={closeButtonRef}
           type="button"
           className="site-header__menu-close"
           onClick={closeMenu}
@@ -84,25 +185,11 @@ function SiteHeader({ brandName, brandLogoSrc, phone }) {
           <Icon name="close" size={20} />
         </button>
 
-        <nav className="site-header__nav site-header__menu-nav" aria-label="Secciones principales">
-          {pageLinks.map((link) => (
-            <NavLink
-              key={link.to}
-              className={({ isActive }) =>
-                isActive ? 'site-header__link site-header__link--active' : 'site-header__link'
-              }
-              to={link.to}
-              onClick={closeMenu}
-            >
-              <span className="site-header__link-icon" aria-hidden="true">
-                <Icon name={link.icon} size={20} />
-              </span>
-              <span>{link.label}</span>
-            </NavLink>
-          ))}
+        <nav className="site-header__menu-nav" aria-label="Secciones principales">
+          {renderLinks()}
         </nav>
 
-        <nav className="site-header__social site-header__menu-social" aria-label="Redes sociales">
+        <nav className="site-header__menu-social" aria-label="Redes sociales">
           {socialLinks.map((link) => (
             <a
               key={link.label}
@@ -125,39 +212,7 @@ function SiteHeader({ brandName, brandLogoSrc, phone }) {
             Llamar al gimnasio
           </a>
         ) : null}
-      </div>
-
-      <div className="site-header__right">
-        <nav className="site-header__social" aria-label="Redes sociales">
-          {socialLinks.slice(0, 2).map((link) => (
-            <a
-              key={link.label}
-              className="site-header__social-link"
-              href={link.href}
-              target="_blank"
-              rel="noreferrer noopener"
-              aria-label={link.label}
-              title={link.label}
-            >
-              <Icon name={link.icon} size={20} />
-            </a>
-          ))}
-        </nav>
-      </div>
-
-      <button
-        ref={toggleButtonRef}
-        type="button"
-        className="site-header__menu-toggle"
-        aria-expanded={isMenuOpen}
-        aria-controls="site-mobile-menu"
-        aria-label={isMenuOpen ? 'Cerrar menú principal' : 'Abrir menú principal'}
-        onClick={toggleMenu}
-      >
-        <Icon name={isMenuOpen ? 'close' : 'menu'} size={22} />
-      </button>
-
-      <div className="site-header__menu-backdrop" onClick={closeMenu} aria-hidden="true"></div>
+      </dialog>
     </header>
   )
 }
