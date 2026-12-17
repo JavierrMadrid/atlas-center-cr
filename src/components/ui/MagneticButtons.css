@@ -1,0 +1,90 @@
+/* ============================================================================
+   T4 — Botones magnéticos + barrido de luz
+   Variables que actualiza MagneticButtons.jsx por rAF:
+   - --mag-x / --mag-y: desplazamiento magnético ≤ 4px hacia el cursor.
+   - --mag-sheen: posición normalizada 0..1 del cursor para el brillo.
+   Solo se activa con hover real (hover: hover) y sin movimiento reducido.
+   Los selectores llevan `body` para ganar a los :hover/:active de base.css
+   sin editar base.css, componiendo el lift y el scale originales.
+   ========================================================================== */
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body .btn:not(.btn--quiet),
+  body .contact-float .contact-float__pill,
+  body .contact-float .contact-float__action,
+  body .contact-float .contact-float__bar-action {
+    --mag-lift: 0px;
+    position: relative;
+    overflow: hidden;
+    transform: translate3d(
+      var(--mag-x, 0px),
+      calc(var(--mag-y, 0px) + var(--mag-lift)),
+      0
+    );
+  }
+
+  body .btn:not(.btn--quiet):hover,
+  body .contact-float .contact-float__pill:hover,
+  body .contact-float .contact-float__action:hover {
+    --mag-lift: -2px;
+  }
+
+  body .btn:not(.btn--quiet):active,
+  body .contact-float .contact-float__action:active {
+    --mag-lift: 0px;
+    transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) scale(0.98);
+  }
+
+  body .contact-float .contact-float__bar-action {
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out),
+      transform var(--dur-hover) var(--ease-spring);
+  }
+
+  /* Barrido de luz: banda diagonal que sigue la x normalizada del cursor. */
+  body .btn:not(.btn--quiet)::after,
+  body .contact-float .contact-float__pill::after,
+  body .contact-float .contact-float__action::after,
+  body .contact-float .contact-float__bar-action::after {
+    content: '';
+    position: absolute;
+    top: -10%;
+    bottom: -10%;
+    left: 0;
+    width: 45%;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      105deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.08) 35%,
+      rgba(255, 255, 255, 0.2) 50%,
+      rgba(255, 255, 255, 0.08) 65%,
+      transparent 100%
+    );
+    transform: translateX(calc(-100% + var(--mag-sheen, 0.5) * 322%));
+    opacity: 0;
+    transition: opacity var(--dur-hover) var(--ease-out);
+  }
+
+  body .btn:not(.btn--quiet):hover::after,
+  body .btn:not(.btn--quiet):focus-visible::after,
+  body .contact-float .contact-float__pill:hover::after,
+  body .contact-float .contact-float__pill:focus-visible::after,
+  body .contact-float .contact-float__action:hover::after,
+  body .contact-float .contact-float__action:focus-visible::after,
+  body .contact-float .contact-float__bar-action:hover::after,
+  body .contact-float .contact-float__bar-action:focus-visible::after {
+    opacity: 1;
+  }
+
+  /* Micro-movimiento del icono en CTAs (solo hover, sin alterar el foco). */
+  body .btn__icon {
+    transition: transform var(--dur-hover) var(--ease-spring);
+  }
+
+  body .btn:not(.btn--quiet):hover .btn__icon {
+    transform: translateX(2px);
+  }
+}

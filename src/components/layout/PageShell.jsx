@@ -1,3 +1,4 @@
+import MagneticButtons from '../ui/MagneticButtons'
 import Spotlight from '../ui/Spotlight'
 
 function PageShell({ className = '', children }) {
@@ -6,6 +7,7 @@ function PageShell({ className = '', children }) {
   return (
     <div className={classes}>
       <Spotlight />
+      <MagneticButtons />
       {children}
     </div>
   )
