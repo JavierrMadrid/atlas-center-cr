@@ -205,11 +205,6 @@
   line-height: 1.6;
 }
 
-.modal-cards__cta {
-  justify-self: start;
-  margin-top: var(--space-2);
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .modal-cards__backdrop {
     animation: modal-cards-fade var(--dur) var(--ease-out);
@@ -239,9 +234,5 @@
 
   .modal-cards__media {
     height: min(var(--modal-image-height, 384px), 34dvh);
-  }
-
-  .modal-cards__cta {
-    justify-self: stretch;
   }
 }

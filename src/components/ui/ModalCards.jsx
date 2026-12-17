@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { LayoutGroup, motion, useReducedMotion } from 'motion/react'
-import { Link } from 'react-router-dom'
 import GlowMedia from './GlowMedia'
 import Icon from './Icon'
 import TiltMedia from './TiltMedia'
@@ -210,12 +209,6 @@ function ModalCards({
           </div>
           {activeCard.description ? (
             <p className="modal-cards__description">{activeCard.description}</p>
-          ) : null}
-          {activeCard.href ? (
-            <Link className="btn btn--primary modal-cards__cta" to={activeCard.href} onClick={closeCard}>
-              {activeCard.linkLabel || 'Ver modalidad'}
-              <Icon name="arrowRight" size={16} className="btn__icon" />
-            </Link>
           ) : null}
         </div>
       </motion.div>
