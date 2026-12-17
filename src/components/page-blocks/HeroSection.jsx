@@ -15,7 +15,7 @@ const HERO_TITLE_LINES = [
 
 function HeroSection({ brand }) {
   return (
-    <section className="hero" aria-labelledby="hero-title">
+    <section id="inicio" className="hero" aria-labelledby="hero-title">
       <div className="container hero__grid">
         <div className="hero__content">
           <p className="hero__eyebrow">{brand.kicker || 'Centro de entrenamiento en Ciudad Real'}</p>

@@ -25,7 +25,9 @@
 
   body .btn:not(.btn--quiet):hover,
   body .contact-float .contact-float__pill:hover,
-  body .contact-float .contact-float__action:hover {
+  body .contact-float .contact-float__pill:focus-visible,
+  body .contact-float .contact-float__action:hover,
+  body .contact-float .contact-float__action:focus-visible {
     --mag-lift: -2px;
   }
 

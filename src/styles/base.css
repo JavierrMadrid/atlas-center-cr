@@ -59,6 +59,26 @@ body::before {
   pointer-events: none;
 }
 
+/* Deriva suave del logo de fondo con el scroll (solo CSS nativo; estático si
+   el navegador no soporta animation-timeline o hay movimiento reducido). */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes atlas-watermark-drift {
+      from {
+        transform: translate3d(0, -1.5%, 0) scale(1.04);
+      }
+      to {
+        transform: translate3d(0, 1.5%, 0) scale(1.04);
+      }
+    }
+
+    body::before {
+      animation: atlas-watermark-drift linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
 /* Ambiente vivo: aurora grafito/verde muy lenta tras el contenido. */
 body::after {
   content: '';
