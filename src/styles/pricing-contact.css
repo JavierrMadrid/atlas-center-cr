@@ -320,6 +320,23 @@
   height: clamp(220px, 30vw, 340px);
 }
 
+/* Signature media figures wrap the photo in GlowMedia: the inner card owns the
+   hairline, glow and cursor-tracked border, so the outer figure keeps only its
+   sizing, rounded elevation and hover lift (no double border or shadow). */
+.service__figure:has(> .service__figure__glow) {
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.service__figure > .service__figure__glow {
+  box-shadow: none;
+}
+
+.service__figure:hover > .service__figure__glow {
+  border-color: var(--glass-border-strong);
+}
+
 .service__figure figcaption {
   padding: var(--space-3) var(--space-4);
   color: var(--text-soft);

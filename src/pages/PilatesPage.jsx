@@ -1,5 +1,6 @@
 import PageShell from '../components/layout/PageShell'
 import { Link } from 'react-router-dom'
+import GlowMedia from '../components/ui/GlowMedia'
 import Reveal from '../components/ui/Reveal'
 import SectionHeading from '../components/ui/SectionHeading'
 
@@ -59,14 +60,16 @@ function PilatesPage() {
             </Reveal>
 
             <Reveal as="figure" className="service__figure service__figure--short" delay={80}>
-              <img
-                src="/imagenes/pilates.webp"
-                alt="Clase de pilates en el gimnasio Atlas Center de Ciudad Real"
-                loading="lazy"
-                decoding="async"
-                width="1280"
-                height="853"
-              />
+              <GlowMedia className="service__figure__glow" variant="flow">
+                <img
+                  src="/imagenes/pilates.webp"
+                  alt="Clase de pilates en el gimnasio Atlas Center de Ciudad Real"
+                  loading="lazy"
+                  decoding="async"
+                  width="1280"
+                  height="853"
+                />
+              </GlowMedia>
             </Reveal>
           </div>
 
