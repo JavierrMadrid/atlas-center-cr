@@ -314,6 +314,28 @@
   filter: saturate(0.92);
 }
 
+/* Scroll-driven zoom/parallax when native view timelines are available.
+   Unsupported browsers keep the static crop; reduced motion disables it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__glow img,
+    .hero__glow .hero__depth {
+      animation: heroScrollParallax linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+@keyframes heroScrollParallax {
+  from {
+    transform: translateY(-3%) scale(1.06);
+  }
+  to {
+    transform: translateY(3%) scale(1);
+  }
+}
+
 .hero__media-shade {
   position: absolute;
   inset: 0;
