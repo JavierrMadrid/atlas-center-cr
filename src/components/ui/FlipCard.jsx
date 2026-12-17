@@ -12,8 +12,8 @@ import {
 import './FlipCard.css';
 
 const SLOP = { fine: 4, coarse: 8 };
-const TILT_SPRING = { stiffness: 240, damping: 24, mass: 0.6 };
-const LIFT_SPRING = { stiffness: 320, damping: 26 };
+const TILT_SPRING = { stiffness: 210, damping: 26, mass: 0.6 };
+const LIFT_SPRING = { stiffness: 280, damping: 30 };
 const FLING = 0.16;
 const HISTORY_MS = 90;
 
@@ -36,19 +36,19 @@ export default function FlipCard({
   tilt = true,
   tiltMax = 12,
   glare = true,
-  glareOpacity = 0.22,
-  hoverScale = 1.03,
+  glareOpacity = 0.14,
+  hoverScale = 1.02,
   perspective = 1100,
   stiffness = 170,
   damping = 20,
   width = 300,
   height = 400,
-  radius = 22,
-  background = '#27272a',
-  color = '#f5f5f5',
+  radius = 20,
+  background = 'var(--surface-solid)',
+  color = 'var(--text)',
   shadow = true,
-  shadowColor = '#000000',
-  shadowOpacity = 0.45,
+  shadowColor = 'var(--ink-950)',
+  shadowOpacity = 0.32,
   disabled = false,
   ariaLabel = 'Flip card',
   className = ''

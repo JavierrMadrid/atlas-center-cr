@@ -36,10 +36,27 @@
   width: 20rem;
   max-width: 100%;
   padding: var(--space-5);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-container);
-  background: var(--surface);
-  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.09));
+  border-radius: var(--radius-container, 20px);
+  background: var(--glass-bg, rgba(20, 24, 26, 0.58));
+  box-shadow: var(--elevation-rest, 0 1px 0 rgba(255, 255, 255, 0.03), 0 20px 44px -28px rgba(0, 0, 0, 0.9));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .price-marquee__card {
+    transition:
+      transform var(--dur-hover, 200ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+      box-shadow var(--dur-hover, 200ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+      border-color var(--dur-hover, 200ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .price-marquee__card:hover {
+    border-color: var(--glass-border-strong, rgba(255, 255, 255, 0.16));
+    box-shadow: var(--elevation-hover, 0 28px 64px -30px rgba(0, 0, 0, 0.95));
+    transform: translateY(-2px);
+  }
 }
 
 .price-marquee__sessions {
@@ -105,6 +122,10 @@
     -webkit-mask-image: none;
     mask-image: none;
     overscroll-behavior: contain;
+  }
+
+  .price-marquee__card {
+    transition: none;
   }
 }
 

@@ -443,7 +443,7 @@ function TrainersSection({
                     ariaLabel={`Perfil de ${trainer.name}`}
                     width="100%"
                     height="auto"
-                    radius={18}
+                    radius={20}
                     background="var(--surface-solid)"
                     color="var(--text)"
                     axis="y"
@@ -542,7 +542,7 @@ function TrainersSection({
                   ariaLabel={`Perfil de ${active.trainer.name}`}
                   width="100%"
                   height="100%"
-                  radius={18}
+                  radius={20}
                   background="var(--surface-solid)"
                   color="var(--text)"
                   axis="y"
