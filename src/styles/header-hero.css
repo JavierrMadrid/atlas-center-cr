@@ -291,12 +291,6 @@
   color: var(--text-soft);
 }
 
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
 .hero__glow {
   border-radius: var(--radius-container);
 }

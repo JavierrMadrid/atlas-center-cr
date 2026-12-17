@@ -57,7 +57,6 @@ function HomePage({ content }) {
         <TrainersSection
           trainers={trainers}
           headingTitle="El equipo"
-          headingDescription="Entrenadores personales, pilates y fisioterapia bajo el mismo criterio técnico: técnica, intensidad y cercanía."
           viewAll
           layout="spread"
         />

@@ -1,0 +1,247 @@
+/* ============================================================================
+   Modal Cards (React Bits Pro–style expand-to-modal cards)
+   Adapted to Atlas Center tokens: dark graphite, green accent, soft glass.
+   ========================================================================== */
+
+.modal-cards-root {
+  position: relative;
+}
+
+:where(.modal-cards__grid) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-4);
+}
+
+.modal-cards__card {
+  cursor: pointer;
+}
+
+/* Keep the display face now that the card title is a span inside the button role. */
+.modal-cards__card .modalities__card-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-heading);
+}
+
+.modal-cards__card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.modalities__card--placeholder {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.modal-card__expand {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: var(--heading);
+  box-shadow: var(--elevation-rest);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .modal-cards__card:hover .modal-card__expand {
+    border-color: var(--accent);
+    box-shadow: var(--elevation-hover), 0 0 18px -8px var(--glow-accent);
+    transform: scale(1.06);
+  }
+
+  .modal-card__expand {
+    transition:
+      transform var(--dur-hover) var(--ease-spring),
+      border-color var(--dur-hover) var(--ease-spring),
+      box-shadow var(--dur-hover) var(--ease-spring);
+  }
+}
+
+/* Backdrop ------------------------------------------------------------------ */
+
+.modal-cards__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  overflow-y: auto;
+  background:
+    radial-gradient(
+      62% 58% at var(--modal-gradient-pos, 50% 10%),
+      color-mix(in srgb, var(--modal-gradient, #7daa4f) 26%, transparent),
+      transparent 70%
+    ),
+    rgba(8, 10, 11, 0.78);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+}
+
+/* Modal panel --------------------------------------------------------------- */
+
+.modal-cards__modal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, var(--modal-max-width, 768px));
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--modal-radius, 20px);
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--elevation-overlay);
+  cursor: auto;
+}
+
+.modal-cards__media {
+  position: relative;
+  flex: 0 0 auto;
+  height: min(var(--modal-image-height, 384px), 42dvh);
+  min-height: 200px;
+  overflow: hidden;
+  border-radius: calc(var(--modal-radius, 20px) - 1px) calc(var(--modal-radius, 20px) - 1px) 0 0;
+  background: var(--ink-900);
+}
+
+.modal-cards__image,
+.modal-cards__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-cards__video {
+  background: #000;
+}
+
+.modal-cards__close {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: var(--heading);
+  cursor: pointer;
+  box-shadow: var(--elevation-rest);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .modal-cards__close {
+    transition:
+      transform var(--dur-hover) var(--ease-spring),
+      border-color var(--dur-hover) var(--ease-spring),
+      background-color var(--dur-hover) var(--ease-spring);
+  }
+
+  .modal-cards__close:hover {
+    border-color: var(--accent);
+    background: var(--glass-bg);
+    transform: scale(1.05);
+  }
+}
+
+.modal-cards__close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.modal-cards__body {
+  display: grid;
+  gap: var(--space-3);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.modal-cards__heading {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.modal-cards__eyebrow {
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.modal-cards__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  color: var(--heading);
+}
+
+.modal-cards__description {
+  max-width: 58ch;
+  color: var(--text-soft);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+
+.modal-cards__cta {
+  justify-self: start;
+  margin-top: var(--space-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .modal-cards__backdrop {
+    animation: modal-cards-fade var(--dur) var(--ease-out);
+  }
+}
+
+@keyframes modal-cards-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .modal-cards__backdrop {
+    padding: var(--space-4);
+    align-items: end;
+  }
+
+  .modal-cards__modal {
+    width: 100%;
+    max-height: calc(100dvh - 2rem);
+  }
+
+  .modal-cards__media {
+    height: min(var(--modal-image-height, 384px), 34dvh);
+  }
+
+  .modal-cards__cta {
+    justify-self: stretch;
+  }
+}

@@ -1,7 +1,5 @@
 import { Link } from 'react-router-dom'
-import GlowMedia from '../ui/GlowMedia'
-import TiltMedia from '../ui/TiltMedia'
-import Icon from '../ui/Icon'
+import ModalCards from '../ui/ModalCards'
 import Reveal from '../ui/Reveal'
 import SectionHeading from '../ui/SectionHeading'
 
@@ -16,17 +14,27 @@ const FISIO_CARD = {
 
 function TrainingSection({ programs }) {
   const items = Array.isArray(programs) ? programs : []
-  const cards = items.length > 0 ? [...items, FISIO_CARD] : []
+  const cards =
+    items.length > 0
+      ? [...items, FISIO_CARD].map((program, index) => ({
+          id: `${program.title}-${program.href ?? index}`,
+          title: program.title,
+          description: program.description,
+          imageUrl: program.imageSrc,
+          imageAlt: program.imageAlt ?? `Imagen de ${program.title}`,
+          imagePosition: program.imagePosition,
+          href: program.href ?? '/tarifas-horarios',
+          linkLabel: 'Ver modalidad',
+          videoSrc: program.videoSrc,
+          gradientColor: program.gradientColor,
+        }))
+      : []
 
   return (
     <section id="entrenamientos" className="section">
       <div className="container">
         <Reveal>
-          <SectionHeading
-            eyebrow="Modalidades"
-            title="Elige cómo entrenar"
-            description="Entrenamiento guiado, sala open, pilates y fisioterapia. Un mismo criterio técnico y seguimiento adaptado a tu nivel."
-          />
+          <SectionHeading eyebrow="Modalidades" title="Elige cómo entrenar" />
         </Reveal>
 
         {items.length === 0 ? (
@@ -35,49 +43,16 @@ function TrainingSection({ programs }) {
             <Link to="/contacto">contacto</Link> y te contamos cómo entrenar.
           </p>
         ) : (
-          <div className="modalities__grid">
-            {cards.map((program, index) => (
-              <Reveal
-                key={`${program.title}-${program.href ?? index}`}
-                as="article"
-                delay={index * 70}
-                className="modalities__card"
-              >
-                <Link
-                  className="modalities__card-link-wrap"
-                  to={program.href ?? '/tarifas-horarios'}
-                >
-                  {program.imageSrc && (
-                    <GlowMedia className="modalities__glow" variant="fill">
-                      <TiltMedia>
-                        <img
-                          src={program.imageSrc}
-                          alt={program.imageAlt ?? `Imagen de ${program.title}`}
-                          loading="lazy"
-                          decoding="async"
-                          width="1600"
-                          height="1067"
-                          style={
-                            program.imagePosition
-                              ? { objectPosition: program.imagePosition }
-                              : undefined
-                          }
-                        />
-                      </TiltMedia>
-                    </GlowMedia>
-                  )}
-                  <div className="modalities__card-body">
-                    <h3 className="modalities__card-title">{program.title}</h3>
-                    <p className="modalities__card-text">{program.description}</p>
-                    <span className="modalities__card-link">
-                      Ver modalidad
-                      <Icon name="arrowRight" size={15} />
-                    </span>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal delay={80}>
+            <ModalCards
+              cards={cards}
+              className="modalities__grid"
+              modalMaxWidth={768}
+              imageHeight={384}
+              radius={20}
+              gradientColor="#7daa4f"
+            />
+          </Reveal>
         )}
       </div>
     </section>
