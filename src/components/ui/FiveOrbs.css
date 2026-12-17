@@ -1,0 +1,215 @@
+/* ============================================================================
+   Atlas Center - Motivo "5 plazas"
+   Cinco orbes de vidrio que se encienden y comparten una leyenda compacta.
+   ========================================================================== */
+
+.five-orbs {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 340px;
+}
+
+.five-orbs__motif {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.five-orbs__motif-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.five-orbs__motif-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.five-orbs__motif-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink-600);
+  transition:
+    background-color var(--dur-hover) var(--ease-spring),
+    box-shadow var(--dur-hover) var(--ease-spring);
+}
+
+.five-orbs__motif-dot.is-active {
+  background: var(--accent-strong);
+  box-shadow: 0 0 10px 1px var(--glow-accent);
+}
+
+.five-orbs__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(0.5rem, 2vw, 1rem);
+  width: min(100%, 272px);
+  padding: 0;
+}
+
+.five-orbs__rail {
+  position: absolute;
+  z-index: 0;
+  left: 22px;
+  right: 22px;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--glass-border-strong) 14%,
+    var(--glass-border-strong) 86%,
+    transparent
+  );
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.five-orbs__orb {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 24%, rgba(255, 255, 255, 0.18), transparent 56%),
+    var(--glass-bg);
+  color: var(--heading);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    var(--elevation-rest);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--dur-hover) var(--ease-spring),
+    border-color var(--dur-hover) var(--ease-spring),
+    box-shadow var(--dur-hover) var(--ease-spring);
+}
+
+.five-orbs__orb-core {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink-500);
+  transition:
+    background-color var(--dur-hover) var(--ease-spring),
+    box-shadow var(--dur-hover) var(--ease-spring),
+    transform var(--dur-hover) var(--ease-spring);
+}
+
+.five-orbs__orb--active {
+  border-color: var(--glass-border-strong);
+  background:
+    radial-gradient(circle at 34% 24%, rgba(255, 255, 255, 0.24), transparent 56%),
+    var(--glass-bg-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 0 1px var(--glow-accent-soft),
+    0 0 22px -6px var(--glow-accent),
+    var(--elevation-rest);
+  transform: scale(1.04);
+}
+
+.five-orbs__orb--active .five-orbs__orb-core {
+  background: var(--accent-strong);
+  box-shadow: 0 0 12px 2px var(--glow-accent);
+  transform: scale(1.15);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .five-orbs__orb:hover {
+    border-color: var(--glass-border-strong);
+    transform: translateY(-2px) scale(1.06);
+  }
+
+  .five-orbs__orb:hover .five-orbs__orb-core {
+    background: var(--accent-strong);
+    box-shadow: 0 0 12px 2px var(--glow-accent);
+  }
+}
+
+.five-orbs__caption {
+  display: grid;
+  width: min(100%, 340px);
+  min-height: 3.4rem;
+}
+
+.five-orbs__caption-item {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 0.2rem;
+  align-content: start;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur) var(--ease-out),
+    visibility var(--dur) var(--ease-out);
+}
+
+.five-orbs__caption-item--active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.five-orbs__caption-label {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--heading);
+}
+
+.five-orbs__caption-detail {
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  color: var(--text-soft);
+}
+
+@media (max-width: 480px) {
+  .five-orbs__orb {
+    width: 36px;
+    height: 36px;
+  }
+
+  .five-orbs__row {
+    gap: 0.4rem;
+    width: min(100%, 224px);
+  }
+
+  .five-orbs__rail {
+    left: 18px;
+    right: 18px;
+  }
+
+  .five-orbs__caption-label {
+    font-size: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .five-orbs__motif-dot,
+  .five-orbs__orb,
+  .five-orbs__orb-core,
+  .five-orbs__caption-item {
+    transition: none;
+  }
+}

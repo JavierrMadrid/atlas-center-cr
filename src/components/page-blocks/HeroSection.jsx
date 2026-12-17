@@ -1,4 +1,5 @@
 import BorderGlow from '../ui/BorderGlow'
+import FiveOrbs from '../ui/FiveOrbs'
 import { RouteLink } from '../ui/RouteLink'
 import Icon from '../ui/Icon'
 import SplitFlapText from '../ui/SplitFlapText'
@@ -59,6 +60,7 @@ function HeroSection({ brand }) {
               {brand.secondaryActionLabel || 'Consulta tarifas'}
             </RouteLink>
           </div>
+          <FiveOrbs />
         </div>
 
         <BorderGlow
