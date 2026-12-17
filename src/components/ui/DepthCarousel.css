@@ -20,9 +20,9 @@
 }
 
 .depth-carousel:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid var(--accent-400, rgba(125, 170, 79, 0.7));
   outline-offset: 4px;
-  border-radius: 12px;
+  border-radius: var(--radius-container, 20px);
 }
 
 .depth-carousel__stage {
@@ -39,10 +39,12 @@
   flex-direction: column;
   transform-origin: center center;
   overflow: hidden;
-  background: #0b0d12;
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.09));
+  border-radius: var(--radius-container, 20px);
+  background: var(--surface-solid, #14181a);
   box-shadow:
-    0 30px 60px -20px rgba(0, 0, 0, 0.65),
-    0 8px 20px -10px rgba(0, 0, 0, 0.5);
+    0 24px 48px -28px color-mix(in srgb, var(--ink-950, #0a0c0d) 62%, transparent),
+    0 8px 20px -12px color-mix(in srgb, var(--ink-950, #0a0c0d) 42%, transparent);
   will-change: transform, opacity, filter;
   cursor: pointer;
   transform: translate(-50%, -50%);
@@ -76,9 +78,11 @@
   flex: 0 0 auto;
   margin: 0;
   padding: 14px 20px;
-  background: rgba(10, 12, 16, 0.92);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  color: #e7eaee;
+  background: var(--glass-bg-strong, rgba(20, 24, 26, 0.76));
+  backdrop-filter: var(--glass-blur, blur(20px) saturate(160%));
+  -webkit-backdrop-filter: var(--glass-blur, blur(20px) saturate(160%));
+  border-top: 1px solid var(--glass-border, rgba(255, 255, 255, 0.09));
+  color: var(--text, #d5dbdf);
   font-size: 0.95rem;
   line-height: 1.35;
   text-align: center;
@@ -93,25 +97,29 @@
   height: 44px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 999px;
-  background: rgba(18, 20, 26, 0.55);
-  backdrop-filter: blur(8px);
-  color: #fff;
+  border: 1px solid var(--glass-border-strong, rgba(255, 255, 255, 0.16));
+  border-radius: var(--radius-pill, 999px);
+  background: var(--glass-bg, rgba(20, 24, 26, 0.58));
+  backdrop-filter: var(--glass-blur, blur(20px) saturate(160%));
+  -webkit-backdrop-filter: var(--glass-blur, blur(20px) saturate(160%));
+  box-shadow: var(--elevation-rest, 0 20px 44px -28px rgba(0, 0, 0, 0.9));
+  color: var(--paper, #f5f7f8);
   cursor: pointer;
   transition:
-    background 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
+    background var(--dur-hover, 200ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color var(--dur-hover, 200ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    box-shadow var(--dur-hover, 200ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform var(--dur-hover, 200ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .depth-carousel__arrow:hover {
-  background: rgba(28, 31, 40, 0.85);
-  border-color: rgba(255, 255, 255, 0.4);
+  border-color: var(--glass-border-strong, rgba(255, 255, 255, 0.16));
+  background: var(--glass-bg-strong, rgba(20, 24, 26, 0.76));
+  box-shadow: var(--elevation-hover, 0 28px 64px -30px rgba(0, 0, 0, 0.95));
 }
 
 .depth-carousel__arrow:active {
-  transform: translateY(-50%) scale(0.94);
+  transform: translateY(-50%) scale(0.96);
 }
 
 .depth-carousel__arrow--prev {
@@ -131,9 +139,12 @@
   display: flex;
   gap: 8px;
   padding: 8px 12px;
-  border-radius: 999px;
-  background: rgba(14, 16, 22, 0.4);
-  backdrop-filter: blur(6px);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.09));
+  border-radius: var(--radius-pill, 999px);
+  background: var(--glass-bg, rgba(20, 24, 26, 0.58));
+  backdrop-filter: var(--glass-blur, blur(20px) saturate(160%));
+  -webkit-backdrop-filter: var(--glass-blur, blur(20px) saturate(160%));
+  box-shadow: var(--elevation-rest, 0 20px 44px -28px rgba(0, 0, 0, 0.9));
 }
 
 /* El botón mide 24px (SC 2.5.8) y el punto visual es un pseudo-elemento. */
@@ -152,16 +163,16 @@
   content: '';
   width: 7px;
   height: 7px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: rgba(255, 255, 255, 0.32);
   transition:
-    width 0.25s ease,
-    background 0.25s ease;
+    width var(--dur-hover, 200ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    background var(--dur-hover, 200ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .depth-carousel__dot.is-active::before {
   width: 20px;
-  background: #fff;
+  background: var(--paper, #f5f7f8);
 }
 
 @media (prefers-reduced-motion: reduce) {

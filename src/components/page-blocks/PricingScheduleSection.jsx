@@ -1,7 +1,34 @@
 import { Link } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import Icon from '../ui/Icon'
+import Reveal from '../ui/Reveal'
 import SectionHeading from '../ui/SectionHeading'
+import WeeklyAgenda from '../ui/WeeklyAgenda'
+
+const prefersReducedMotion = () => {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return false
+  }
+
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+const supportsViewTransition = () =>
+  typeof document !== 'undefined' &&
+  typeof document.startViewTransition === 'function' &&
+  !prefersReducedMotion()
+
+const runViewTransition = (update) => {
+  if (!supportsViewTransition()) {
+    update()
+    return
+  }
+
+  document.startViewTransition(() => {
+    flushSync(update)
+  })
+}
 
 function PricingScheduleSection({
   pricingPlans,
@@ -12,9 +39,27 @@ function PricingScheduleSection({
   headingDescription,
 }) {
   const [lightbox, setLightbox] = useState(null)
+  const [activePlanKey, setActivePlanKey] = useState(null)
   const lightboxRef = useRef(null)
 
-  const closeLightbox = () => setLightbox(null)
+  const closeLightbox = () => {
+    runViewTransition(() => setLightbox(null))
+  }
+
+  const openLightbox = (nextLightbox, planKey) => {
+    if (!supportsViewTransition()) {
+      setLightbox(nextLightbox)
+      return
+    }
+
+    // Let the clicked card carry the shared name in the old snapshot, then move
+    // that name to the lightbox image so it morphs card -> dialog.
+    if (activePlanKey !== planKey) {
+      flushSync(() => setActivePlanKey(planKey))
+    }
+
+    runViewTransition(() => setLightbox(nextLightbox))
+  }
 
   // Los títulos de grupo deben quedar justo debajo del encabezado de la sección.
   const GroupTitle = headingLevel === 'h1' ? 'h2' : 'h3'
@@ -103,6 +148,7 @@ function PricingScheduleSection({
             width="1200"
             height="1800"
             decoding="async"
+            style={{ viewTransitionName: 'price-lightbox-media' }}
           />
         </dialog>
       )}
@@ -111,11 +157,13 @@ function PricingScheduleSection({
         <div className="container">
           <div className="pricing__layout">
             <div>
-              <SectionHeading
-                level={headingLevel}
-                title={headingTitle}
-                description={headingDescription}
-              />
+              <Reveal>
+                <SectionHeading
+                  level={headingLevel}
+                  title={headingTitle}
+                  description={headingDescription}
+                />
+              </Reveal>
 
               {planGroups.length === 0 ? (
                 <p className="service__note">
@@ -124,23 +172,29 @@ function PricingScheduleSection({
                 </p>
               ) : null}
 
-              {planGroups.map((group) => (
-                <div key={group.key} className="pricing__group">
+              {planGroups.map((group, groupIndex) => (
+                <Reveal key={group.key} className="pricing__group" delay={groupIndex * 90}>
                   <GroupTitle className="pricing__group-title" id={group.id}>
                     {group.title}
                   </GroupTitle>
                   <div className="pricing__grid">
-                    {group.plans.map((plan) => {
+                    {group.plans.map((plan, planIndex) => {
                       const planLabel = normalizePlanName(plan.name)
+                      const planKey = `${group.key}-${plan.name}`
 
                       if (plan.imageSrc) {
                         return (
-                          <button
+                          <Reveal
+                            as="button"
                             key={plan.name}
                             type="button"
                             className="price-card price-card--image"
-                                            onClick={() =>
-                              setLightbox({ src: plan.imageSrc, alt: `Tarifa ${planLabel}` })
+                            delay={planIndex * 80}
+                            onClick={() =>
+                              openLightbox(
+                                { src: plan.imageSrc, alt: `Tarifa ${planLabel}` },
+                                planKey,
+                              )
                             }
                             aria-label={`Ver tarifa ${planLabel} en grande`}
                           >
@@ -149,49 +203,55 @@ function PricingScheduleSection({
                               alt={`Tarifa ${planLabel}`}
                               loading="lazy"
                               decoding="async"
+                              style={
+                                activePlanKey === planKey && !lightbox
+                                  ? { viewTransitionName: 'price-lightbox-media' }
+                                  : undefined
+                              }
                             />
                             <span className="price-card__zoom">
                               Ver tarifa
                               <Icon name="expand" size={16} />
                             </span>
-                          </button>
+                          </Reveal>
                         )
                       }
 
                       return (
-                        <article key={plan.name} className="price-card">
+                        <Reveal
+                          as="article"
+                          key={plan.name}
+                          className="price-card"
+                          delay={planIndex * 80}
+                        >
                           <span className="price-card__name">{planLabel}</span>
                           <span className="price-card__price">{plan.price || 'Consultar'}</span>
                           <p className="price-card__details">
                             {plan.details || 'Consulta las condiciones en el gimnasio.'}
                           </p>
-                        </article>
+                        </Reveal>
                       )
                     })}
                   </div>
-                </div>
+                </Reveal>
               ))}
             </div>
 
             <div>
-              <div className="schedule">
-                <div className="schedule__header">
-                  <Icon name="clock" size={18} />
-                  Horarios de apertura
-                </div>
-                <div className="schedule__rows">
-                  {scheduleRows.length === 0 ? (
-                    <p className="service__note">Horarios no disponibles. Consúltanos.</p>
-                  ) : null}
-                  {scheduleRows.map((slot) => (
-                    <div className="schedule__row" key={slot.day}>
-                      <span className="schedule__row-day">{slot.day}</span>
-                      <span className="schedule__row-hours">{slot.hours}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              {pricingPolicy ? <p className="service__note">{pricingPolicy}</p> : null}
+              {scheduleRows.length === 0 ? (
+                <Reveal as="p" className="service__note" delay={80}>
+                  Horarios no disponibles. Consúltanos.
+                </Reveal>
+              ) : (
+                <Reveal delay={80}>
+                  <WeeklyAgenda schedule={schedule} variant="full" />
+                </Reveal>
+              )}
+              {pricingPolicy ? (
+                <Reveal as="p" className="service__note" delay={160}>
+                  {pricingPolicy}
+                </Reveal>
+              ) : null}
             </div>
           </div>
         </div>

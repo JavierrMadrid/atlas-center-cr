@@ -1,0 +1,72 @@
+/* Visual extras (T1): scroll parallax + zoom, image mask reveal.
+   Every effect degrades to a normal static image when scroll-driven
+   animations are unsupported, scripting is disabled or the user prefers
+   reduced motion. The 3D pointer tilt lives in TiltMedia.css. */
+
+.editorial__media {
+  overflow: hidden;
+}
+
+/* Scroll parallax + subtle zoom on framed images ----------------------------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes atlas-media-parallax {
+      from {
+        transform: translate3d(0, 2.5%, 0) scale(1.08);
+      }
+      to {
+        transform: translate3d(0, -2.5%, 0) scale(1.06);
+      }
+    }
+
+    .service__figure img,
+    .editorial__media img,
+    .modalities__card img {
+      animation: atlas-media-parallax linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+      will-change: transform;
+    }
+  }
+}
+
+/* Mask reveal driven by the existing `.reveal` / `.is-visible` contract -------- */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  @keyframes atlas-mask-frame {
+    from {
+      clip-path: inset(0 0 14% 0);
+      scale: 1.04;
+    }
+    to {
+      clip-path: inset(0);
+      scale: 1;
+    }
+  }
+
+  .reveal .editorial__media img {
+    clip-path: inset(0 0 14% 0);
+    scale: 1.04;
+    transition:
+      clip-path var(--dur-reveal, 640ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1))
+        var(--reveal-delay, 0ms),
+      scale var(--dur-reveal, 640ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1))
+        var(--reveal-delay, 0ms);
+  }
+
+  .reveal.is-visible .editorial__media img {
+    clip-path: inset(0);
+    scale: 1;
+  }
+
+  .modalities__card.reveal .tilt-media,
+  .service__figure.reveal .tilt-media {
+    clip-path: inset(0 0 14% 0);
+    scale: 1.04;
+  }
+
+  .modalities__card.reveal.is-visible .tilt-media,
+  .service__figure.reveal.is-visible .tilt-media {
+    animation: atlas-mask-frame var(--dur-reveal, 640ms)
+      var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) var(--reveal-delay, 0ms) both;
+  }
+}

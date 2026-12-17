@@ -26,7 +26,7 @@ export default function BounceCards({
   cardHeight,
   animationDelay = 0.5,
   animationStagger = 0.06,
-  easeType = 'elastic.out(1, 0.8)',
+  easeType = 'back.out(1.25)',
   transformStyles = DEFAULT_TRANSFORMS,
   pushOffset = 160,
   enableHover = false,
@@ -79,8 +79,8 @@ export default function BounceCards({
       context = gsap.context(() => {
         gsap.fromTo(
           '.bounce-card',
-          { scale: 0 },
-          { scale: 1, stagger: animationStagger, ease: easeType, delay: animationDelay },
+          { scale: 0.92, autoAlpha: 0 },
+          { scale: 1, autoAlpha: 1, stagger: animationStagger, ease: easeType, delay: animationDelay },
         )
       }, stageRef)
     }
@@ -171,8 +171,8 @@ export default function BounceCards({
       if (i === hoveredIdx) {
         gsap.to(target, {
           transform: getNoRotationTransform(baseTransform),
-          duration: 0.4,
-          ease: 'back.out(1.4)',
+          duration: 0.45,
+          ease: 'back.out(1.15)',
           overwrite: 'auto',
         })
       } else {
@@ -181,8 +181,8 @@ export default function BounceCards({
 
         gsap.to(target, {
           transform: getPushedTransform(baseTransform, offsetX),
-          duration: 0.4,
-          ease: 'back.out(1.4)',
+          duration: 0.45,
+          ease: 'back.out(1.15)',
           delay: distance * 0.05,
           overwrite: 'auto',
         })
@@ -209,8 +209,8 @@ export default function BounceCards({
 
       gsap.to(target, {
         transform: transformStyles[i] || 'none',
-        duration: 0.4,
-        ease: 'back.out(1.4)',
+        duration: 0.45,
+        ease: 'back.out(1.15)',
         overwrite: 'auto',
       })
     })

@@ -4,7 +4,7 @@
 
 .site-footer {
   flex-shrink: 0;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--glass-border);
   background: linear-gradient(180deg, var(--ink-900), var(--ink-950));
 }
 
@@ -92,16 +92,25 @@
   justify-content: center;
   width: 2.75rem;
   height: 2.75rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-pill);
+  background: var(--glass-bg);
   color: var(--text-soft);
-  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+  box-shadow: var(--elevation-rest);
+  transition:
+    color var(--dur-hover) var(--ease-spring),
+    border-color var(--dur-hover) var(--ease-spring),
+    background-color var(--dur-hover) var(--ease-spring),
+    box-shadow var(--dur-hover) var(--ease-spring),
+    transform var(--dur-hover) var(--ease-spring);
 }
 
 .site-footer__social-link:hover {
   color: var(--accent);
   border-color: var(--accent);
   background: var(--accent-900);
+  box-shadow: var(--elevation-hover);
+  transform: translateY(-2px);
 }
 
 .site-footer__social-link svg {
@@ -111,7 +120,7 @@
 
 .site-footer__legal {
   margin-top: var(--space-7);
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--glass-border);
   padding-top: var(--space-5);
   display: grid;
   gap: var(--space-3);
@@ -133,12 +142,21 @@
 
 .site-footer__legal-item {
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--border);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-container);
-  background: var(--surface);
+  background: var(--glass-bg);
   color: var(--text-soft);
   font-size: var(--fs-small);
   line-height: 1.55;
+  box-shadow: var(--elevation-rest);
+  transition:
+    border-color var(--dur-hover) var(--ease-spring),
+    box-shadow var(--dur-hover) var(--ease-spring);
+}
+
+.site-footer__legal-item:hover {
+  border-color: var(--glass-border-strong);
+  box-shadow: var(--elevation-hover);
 }
 
 .site-footer__legal-item + .site-footer__legal-item {
@@ -155,7 +173,7 @@
 .site-footer__bottom {
   margin-top: var(--space-5);
   padding-top: var(--space-4);
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--glass-border);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -199,5 +217,11 @@
   .site-footer__list a,
   .site-footer__bottom-links a {
     min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer__social-link:hover {
+    transform: none;
   }
 }

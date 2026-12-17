@@ -8,7 +8,7 @@ const paragraphs = [
 
 function EditorialSection() {
   return (
-    <section className="section" aria-labelledby="editorial-title">
+    <section id="editorial" className="section" aria-labelledby="editorial-title">
       <div className="container">
         <Reveal className="editorial__copy">
           <h2 id="editorial-title" className="editorial__title">

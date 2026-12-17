@@ -12,10 +12,11 @@
   align-items: center;
   gap: var(--space-4);
   padding-inline: var(--gutter);
-  border-bottom: 1px solid var(--border);
-  background: rgba(10, 12, 13, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--glass-border);
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--elevation-rest);
 }
 
 .site-header__right {
@@ -23,6 +24,79 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
+}
+
+/* Hairline de progreso de scroll bajo el header fijo. */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  z-index: 1;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scroll-progress__bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--accent-600), var(--accent-400) 55%, var(--accent-300));
+  box-shadow: 0 0 8px var(--glow-accent-soft);
+  will-change: transform;
+}
+
+/* Píldora de estado en vivo (compartida por header y flotante). */
+.live-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  color: var(--text-soft);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  box-shadow: var(--elevation-rest);
+}
+
+.live-status--open {
+  color: var(--text);
+}
+
+.live-status__dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--ink-500);
+}
+
+.live-status--open .live-status__dot {
+  background: var(--accent-300);
+  box-shadow: 0 0 8px var(--glow-accent);
+  animation: liveStatusBreathe 2.8s ease-in-out infinite;
+}
+
+@keyframes liveStatusBreathe {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.site-header__status {
+  white-space: nowrap;
 }
 
 .site-header__brand {
@@ -73,16 +147,24 @@
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+  transition:
+    color var(--dur-hover) var(--ease-spring),
+    background-color var(--dur-hover) var(--ease-spring),
+    box-shadow var(--dur-hover) var(--ease-spring);
 }
 
 .site-header__link:hover {
   color: var(--heading);
+  background: var(--glass-bg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .site-header__link--active {
   color: var(--heading);
-  background: var(--surface-contrast);
+  background: var(--glass-bg-strong);
+  box-shadow:
+    inset 0 0 0 1px var(--glass-border),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .site-header__link-icon {
@@ -111,12 +193,16 @@
   height: 2.75rem;
   border-radius: var(--radius-pill);
   color: var(--text-soft);
-  transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+  transition:
+    color var(--dur-hover) var(--ease-spring),
+    background-color var(--dur-hover) var(--ease-spring),
+    box-shadow var(--dur-hover) var(--ease-spring);
 }
 
 .site-header__social-link:hover {
   color: var(--heading);
-  background: var(--surface-contrast);
+  background: var(--glass-bg);
+  box-shadow: inset 0 0 0 1px var(--glass-border);
 }
 
 .site-header__social-link svg {
@@ -228,6 +314,28 @@
   filter: saturate(0.92);
 }
 
+/* Scroll-driven zoom/parallax when native view timelines are available.
+   Unsupported browsers keep the static crop; reduced motion disables it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__glow img,
+    .hero__glow .hero__depth {
+      animation: heroScrollParallax linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+@keyframes heroScrollParallax {
+  from {
+    transform: translateY(-3%) scale(1.06);
+  }
+  to {
+    transform: translateY(3%) scale(1);
+  }
+}
+
 .hero__media-shade {
   position: absolute;
   inset: 0;
@@ -269,15 +377,23 @@
   height: 3rem;
   display: grid;
   place-items: center;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--glass-border-strong);
   border-radius: var(--radius-pill);
-  background: var(--surface-solid);
+  background: var(--glass-bg-strong);
   color: var(--heading);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--elevation-rest);
   cursor: pointer;
   opacity: 0;
   transform: translateY(12px);
   pointer-events: none;
-  transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+  transition:
+    opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out),
+    border-color var(--dur-hover) var(--ease-spring),
+    box-shadow var(--dur-hover) var(--ease-spring),
+    color var(--dur-hover) var(--ease-spring);
 }
 
 .scroll-to-top--visible {
@@ -289,6 +405,7 @@
 .scroll-to-top:hover {
   border-color: var(--accent);
   color: var(--accent);
+  box-shadow: var(--elevation-hover);
 }
 
 .scroll-to-top svg {
@@ -297,6 +414,12 @@
 }
 
 /* Responsive --------------------------------------------------------------- */
+
+@media (max-width: 1280px) {
+  .site-header__status {
+    display: none;
+  }
+}
 
 @media (max-width: 1100px) {
   .site-header {
@@ -318,11 +441,22 @@
     justify-content: center;
     width: 44px;
     height: 44px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--glass-border);
     border-radius: var(--radius-pill);
-    background: var(--surface-solid);
+    background: var(--glass-bg-strong);
     color: var(--heading);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: var(--elevation-rest);
     cursor: pointer;
+    transition:
+      border-color var(--dur-hover) var(--ease-spring),
+      box-shadow var(--dur-hover) var(--ease-spring);
+  }
+
+  .site-header__menu-toggle:hover {
+    border-color: var(--glass-border-strong);
+    box-shadow: var(--elevation-hover);
   }
 
   .site-header__menu-toggle svg {
@@ -346,8 +480,11 @@
     margin: 0;
     padding: var(--space-5);
     border: 0;
-    border-left: 1px solid var(--border);
-    background: linear-gradient(170deg, var(--ink-900), var(--ink-950));
+    border-left: 1px solid var(--glass-border);
+    background: var(--glass-bg-strong);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: var(--elevation-overlay);
     color: var(--text);
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -388,12 +525,20 @@
     align-self: flex-end;
     width: 40px;
     height: 40px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--glass-border);
     border-radius: var(--radius-pill);
-    background: var(--surface-solid);
+    background: var(--glass-bg);
     color: var(--heading);
     cursor: pointer;
     margin-bottom: var(--space-4);
+    transition:
+      border-color var(--dur-hover) var(--ease-spring),
+      background-color var(--dur-hover) var(--ease-spring);
+  }
+
+  .site-header__menu-close:hover {
+    border-color: var(--glass-border-strong);
+    background: var(--glass-bg-strong);
   }
 
   .site-header__menu-close svg {
@@ -420,8 +565,9 @@
   }
 
   .site-header__menu-nav .site-header__link--active {
-    border-color: var(--border);
-    background: var(--surface-contrast);
+    border-color: var(--glass-border);
+    background: var(--glass-bg-strong);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
 
   .site-header__menu-social {
@@ -436,7 +582,8 @@
   .site-header__menu-social .site-header__social-link {
     width: 100%;
     height: 3rem;
-    border: 1px solid var(--border);
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
   }
 
   .site-header__menu-cta {
@@ -460,5 +607,15 @@
   .hero__glow img {
     height: 46vw;
     min-height: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-to-top {
+    transform: none;
+  }
+
+  .live-status--open .live-status__dot {
+    animation: none;
   }
 }

@@ -3,7 +3,7 @@ import './BorderGlow.css'
 
 function parseHSL(hslStr) {
   const match = hslStr.match(/([\d.]+)\s*([\d.]+)%?\s*([\d.]+)%?/)
-  if (!match) return { h: 40, s: 80, l: 80 }
+  if (!match) return { h: 84, s: 60, l: 45 }
   return { h: parseFloat(match[1]), s: parseFloat(match[2]), l: parseFloat(match[3]) }
 }
 
@@ -62,15 +62,15 @@ const BorderGlow = ({
   children,
   className = '',
   edgeSensitivity = 30,
-  glowColor = '40 80 80',
-  backgroundColor = '#120F17',
-  borderRadius = 28,
-  glowRadius = 40,
-  glowIntensity = 1.0,
-  coneSpread = 25,
+  glowColor = '84 60 45',
+  backgroundColor = 'var(--ink-850)',
+  borderRadius = 20,
+  glowRadius = 28,
+  glowIntensity = 0.45,
+  coneSpread = 24,
   animated = false,
-  colors = ['#c084fc', '#f472b6', '#38bdf8'],
-  fillOpacity = 0.5,
+  colors = ['#7daa4f', '#4d7c28', '#9cc26a'],
+  fillOpacity = 0.2,
 }) => {
   const cardRef = useRef(null)
 
@@ -118,6 +118,12 @@ const BorderGlow = ({
 
   useEffect(() => {
     if (!animated || !cardRef.current) return
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return
+    }
     const card = cardRef.current
     const angleStart = 110
     const angleEnd = 465

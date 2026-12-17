@@ -139,6 +139,7 @@ function App() {
         brandName={brand.name}
         brandLogoSrc={brand.headerLogoSrc}
         phone={contactPage.phones?.[0]}
+        schedule={schedule}
       />
       <ScrollToHash />
       <RouteSeo brand={brand} contactPage={contactPage} schedule={schedule} />
@@ -167,7 +168,7 @@ function App() {
         schedule={schedule}
       />
 
-      <ContactFloating contact={contact} />
+      <ContactFloating contact={contact} schedule={schedule} />
     </>
   )
 }

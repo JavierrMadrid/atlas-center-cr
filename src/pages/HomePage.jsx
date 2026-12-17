@@ -8,6 +8,8 @@ import TrainersSection from '../components/page-blocks/TrainersSection'
 import TrainingSection from '../components/page-blocks/TrainingSection'
 import ValueStrip from '../components/page-blocks/ValueStrip'
 import Icon from '../components/ui/Icon'
+import SectionRail from '../components/ui/SectionRail'
+import WeeklyAgenda from '../components/ui/WeeklyAgenda'
 
 function HomePage({ content }) {
   const { brand, trainers, trainingPrograms, carouselImages, physiotherapyPrices } = content
@@ -49,6 +51,7 @@ function HomePage({ content }) {
       <PageShell className="home-page">
         <ValueStrip />
         <TrainingSection programs={trainingPrograms} />
+        <WeeklyAgenda schedule={content.schedule} variant="compact" />
         <CarouselSection images={carouselImages} />
         <PhysioHomeSection prices={physiotherapyPrices} />
         <TrainersSection
@@ -60,6 +63,8 @@ function HomePage({ content }) {
         />
         <EditorialSection />
       </PageShell>
+
+      <SectionRail />
 
       <button
         type="button"

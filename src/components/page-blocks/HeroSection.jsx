@@ -2,6 +2,7 @@ import BorderGlow from '../ui/BorderGlow'
 import { RouteLink } from '../ui/RouteLink'
 import Icon from '../ui/Icon'
 import SplitFlapText from '../ui/SplitFlapText'
+import HeroDepthImage from '../ui/HeroDepthImage'
 import { HERO_IMAGE_ALT, HERO_IMAGE_SRC } from '../../config/media'
 
 const HERO_SUBTEXT =
@@ -14,7 +15,7 @@ const HERO_TITLE_LINES = [
 
 function HeroSection({ brand }) {
   return (
-    <section className="hero" aria-labelledby="hero-title">
+    <section id="inicio" className="hero" aria-labelledby="hero-title">
       <div className="container hero__grid">
         <div className="hero__content">
           <p className="hero__eyebrow">{brand.kicker || 'Centro de entrenamiento en Ciudad Real'}</p>
@@ -65,20 +66,18 @@ function HeroSection({ brand }) {
           className="hero__glow"
           edgeSensitivity={30}
           glowColor="84 60 45"
-          backgroundColor="#0f1214"
-          borderRadius={18}
-          glowRadius={44}
-          glowIntensity={1.1}
-          coneSpread={28}
+          backgroundColor="var(--ink-850)"
+          borderRadius={20}
+          glowRadius={30}
+          glowIntensity={0.5}
+          coneSpread={24}
           colors={['#7daa4f', '#4d7c28', '#9cc26a']}
         >
-          <img
+          <HeroDepthImage
             src={HERO_IMAGE_SRC}
             alt={HERO_IMAGE_ALT}
-            width="1600"
-            height="1379"
-            fetchPriority="high"
-            decoding="async"
+            width={1600}
+            height={1379}
           />
           <span className="hero__media-shade" aria-hidden="true" />
         </BorderGlow>

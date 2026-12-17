@@ -1,0 +1,40 @@
+/* Títulos de sección palabra por palabra.
+   Por defecto (SSR, sin JS, reduced-motion) el texto está visible y las
+   palabras son inline-block para poder animarlas sin romper el salto de línea
+   ni el text-wrap: balance del heading. */
+
+.section-head__word {
+  display: inline-block;
+}
+
+/* Solo con scripting y sin reduced-motion las palabras esperan a que su
+   ancestro .reveal reciba .is-visible. Un heading fuera de .reveal nunca se
+   oculta porque el selector exige `.reveal:not(.is-visible)`. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .section-head__word {
+    transition:
+      opacity var(--dur-reveal, 640ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
+      transform var(--dur-reveal, 640ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+    transition-delay: calc(var(--word-index, 0) * 45ms);
+  }
+
+  .reveal:not(.is-visible) .section-head__word {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+
+  .reveal.is-visible .section-head__word {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Disable explícito de movimiento reducido: las palabras siempre visibles. */
+@media (prefers-reduced-motion: reduce) {
+  .section-head__word {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    transition-delay: 0ms;
+  }
+}
