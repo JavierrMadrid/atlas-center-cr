@@ -25,10 +25,11 @@
   --fs-micro: 0.75rem;
 
   --lh-display: 0.9;
-  --lh-heading: 1.02;
+  --lh-heading: 1.08;
   --lh-body: 1.65;
 
   --tracking-display: 0.01em;
+  --tracking-heading: -0.02em;
   --tracking-label: 0.16em;
 
   /* Neutrals: single cool graphite family --------------------------------- */
@@ -79,6 +80,25 @@
   --btn-green: #1e570e;
   --btn-green-hover: #2a6a13;
   --btn-green-ink: #f2f6f2;
+  --btn-green-top: #2f7618;
+  --btn-green-shadow:
+    0 10px 24px -14px rgba(30, 87, 14, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --btn-green-shadow-hover:
+    0 16px 32px -14px rgba(30, 87, 14, 0.85),
+    0 0 22px -8px var(--glow-accent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+
+  /* Glass soft (superficies translúcidas) ---------------------------------- */
+  --glass-bg: rgba(20, 24, 26, 0.58);
+  --glass-bg-strong: rgba(20, 24, 26, 0.76);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-border-strong: rgba(255, 255, 255, 0.16);
+  --glass-blur: blur(20px) saturate(160%);
+
+  /* Glow / halo del acento (siempre verde de la paleta) -------------------- */
+  --glow-accent: rgba(125, 170, 79, 0.32);
+  --glow-accent-soft: rgba(125, 170, 79, 0.16);
 
   --danger: #e08a7a;
 
@@ -99,16 +119,30 @@
 
   /* Radii: documented system ---------------------------------------------
      - interactive (buttons, pills, tags) -> pill
-     - containers (cards, panels, media)  -> 18px
+     - containers (cards, panels, media)  -> 20px
+     - overlays (modal, lightbox, drawer) -> 24px
      - fields (inputs, textareas)         -> 14px
   -------------------------------------------------------------------------- */
-  --radius-container: 18px;
+  --radius-container: 20px;
+  --radius-overlay: 24px;
   --radius-field: 14px;
   --radius-pill: 999px;
 
-  /* Elevation: tinted to the dark canvas, never pure black ----------------- */
-  --shadow-soft: 0 1px 0 rgba(255, 255, 255, 0.03), 0 20px 44px -28px rgba(0, 0, 0, 0.9);
-  --shadow-lift: 0 28px 64px -30px rgba(0, 0, 0, 0.95);
+  /* Elevation: soft tinted graphite shadows + inset top highlight.
+     Nunca negro puro ni sombras duras. Las sombras antiguas quedan como
+     alias de la nueva escala para no romper reglas existentes. ----------- */
+  --elevation-rest:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 8px 22px -16px rgba(10, 12, 13, 0.7);
+  --elevation-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 16px 36px -18px rgba(10, 12, 13, 0.78);
+  --elevation-overlay:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 30px 68px -26px rgba(8, 10, 11, 0.86);
+
+  --shadow-soft: var(--elevation-rest);
+  --shadow-lift: var(--elevation-overlay);
 
   /* Layout ---------------------------------------------------------------- */
   --header-h: 72px;
@@ -120,7 +154,10 @@
 
   /* Motion ---------------------------------------------------------------- */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 160ms;
+  --dur-hover: 200ms;
   --dur: 320ms;
+  --dur-reveal: 640ms;
   --dur-slow: 720ms;
 }
