@@ -2,6 +2,7 @@ import PageShell from '../components/layout/PageShell'
 import { Link } from 'react-router-dom'
 import PriceMarquee from '../components/ui/PriceMarquee'
 import GlowMedia from '../components/ui/GlowMedia'
+import TiltMedia from '../components/ui/TiltMedia'
 import Reveal from '../components/ui/Reveal'
 import SectionHeading from '../components/ui/SectionHeading'
 
@@ -52,14 +53,16 @@ function FisioterapiaPage({ content }) {
 
             <Reveal as="figure" className="service__figure service__figure--short" delay={80}>
               <GlowMedia className="service__figure__glow" variant="flow">
-                <img
-                  src="/imagenes/fisio.webp"
-                  alt="Sesión de fisioterapia deportiva en el gimnasio Atlas Center de Ciudad Real"
-                  loading="lazy"
-                  decoding="async"
-                  width="1280"
-                  height="853"
-                />
+                <TiltMedia>
+                  <img
+                    src="/imagenes/fisio.webp"
+                    alt="Sesión de fisioterapia deportiva en el gimnasio Atlas Center de Ciudad Real"
+                    loading="lazy"
+                    decoding="async"
+                    width="1280"
+                    height="853"
+                  />
+                </TiltMedia>
               </GlowMedia>
             </Reveal>
           </div>

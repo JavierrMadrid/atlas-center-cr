@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import GlowMedia from '../ui/GlowMedia'
+import TiltMedia from '../ui/TiltMedia'
 import Icon from '../ui/Icon'
 import Reveal from '../ui/Reveal'
 import SectionHeading from '../ui/SectionHeading'
@@ -48,19 +49,21 @@ function TrainingSection({ programs }) {
                 >
                   {program.imageSrc && (
                     <GlowMedia className="modalities__glow" variant="fill">
-                      <img
-                        src={program.imageSrc}
-                        alt={program.imageAlt ?? `Imagen de ${program.title}`}
-                        loading="lazy"
-                        decoding="async"
-                        width="1600"
-                        height="1067"
-                        style={
-                          program.imagePosition
-                            ? { objectPosition: program.imagePosition }
-                            : undefined
-                        }
-                      />
+                      <TiltMedia>
+                        <img
+                          src={program.imageSrc}
+                          alt={program.imageAlt ?? `Imagen de ${program.title}`}
+                          loading="lazy"
+                          decoding="async"
+                          width="1600"
+                          height="1067"
+                          style={
+                            program.imagePosition
+                              ? { objectPosition: program.imagePosition }
+                              : undefined
+                          }
+                        />
+                      </TiltMedia>
                     </GlowMedia>
                   )}
                   <div className="modalities__card-body">
