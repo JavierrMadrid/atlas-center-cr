@@ -1,6 +1,5 @@
 import BorderGlow from '../ui/BorderGlow'
 import SplitFlapText from '../ui/SplitFlapText'
-import HeroDepthImage from '../ui/HeroDepthImage'
 import { HERO_IMAGE_ALT, HERO_IMAGE_SRC } from '../../config/media'
 
 const HERO_SUBTEXT =
@@ -56,11 +55,13 @@ function HeroSection({ brand }) {
           coneSpread={24}
           colors={['#7daa4f', '#4d7c28', '#9cc26a']}
         >
-          <HeroDepthImage
+          <img
             src={HERO_IMAGE_SRC}
             alt={HERO_IMAGE_ALT}
-            width={1600}
-            height={1379}
+            width="1600"
+            height="1379"
+            fetchPriority="high"
+            decoding="async"
           />
           <span className="hero__media-shade" aria-hidden="true" />
         </BorderGlow>

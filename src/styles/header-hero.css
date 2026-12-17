@@ -312,8 +312,7 @@
    Unsupported browsers keep the static crop; reduced motion disables it. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .hero__glow img,
-    .hero__glow .hero__depth {
+    .hero__glow img {
       animation: heroScrollParallax linear both;
       animation-timeline: view();
       animation-range: entry 0% exit 100%;
