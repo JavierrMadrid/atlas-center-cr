@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet-async'
 import { useLocation } from 'react-router-dom'
 import { HERO_IMAGE_SRC } from '../../config/media'
+import { localAdminContent } from '../../config/localAdminContent'
 import { toE164 } from '../../utils/phone'
 
 const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://atlas-center.com').replace(/\/$/, '')
@@ -226,6 +227,108 @@ const getPilatesFaqSchema = () => ({
   ],
 })
 
+const DEFAULT_FISIOTERAPIA_PRICE_ANSWER =
+  'La sesión suelta cuesta 35 € para socios y 40 € para no socios. También ofrecemos bono de 5 sesiones por 150 € (socios) o 175 € (no socios).'
+
+const DEFAULT_TARIFAS_PRICE_ANSWER =
+  'Las tarifas de grupos reducidos empiezan en 50 € al mes (plan Basic) y llegan a 110 € (plan Olympo). La sala open va desde 50 € (Base) hasta 60 € (Plus).'
+
+const DEFAULT_PRICING_POLICY = 'Todos los bonos se deben gastar en un plazo máximo de 30 días.'
+
+const parsePriceValue = (price) => {
+  if (typeof price !== 'string') {
+    return null
+  }
+
+  const match = price.match(/(\d+(?:[.,]\d+)?)\s*€/)
+
+  if (!match) {
+    return null
+  }
+
+  const value = Number(match[1].replace(',', '.'))
+  return Number.isFinite(value) ? value : null
+}
+
+const formatPriceValue = (value) =>
+  Number.isInteger(value) ? String(value) : value.toFixed(2).replace('.', ',')
+
+const normalizePlanLabel = (name) =>
+  typeof name === 'string'
+    ? name
+        .replace(/^\s*grupos reducidos\s*-\s*/i, '')
+        .replace(/^\s*(entrenamiento\s*)?guiad[oa]s?\s*-\s*/i, '')
+        .replace(/^\s*solo open\s*-\s*/i, '')
+        .replace(/^\s*open\s*-\s*/i, '')
+        .trim()
+    : ''
+
+const getFisioterapiaPriceAnswer = () => {
+  const prices = Array.isArray(localAdminContent.physiotherapyPrices)
+    ? localAdminContent.physiotherapyPrices
+    : []
+  const single = prices.find((entry) => /sesi[oó]n suelta/i.test(entry?.label ?? ''))
+  const bundle = prices.find((entry) => /bono\s*5\s*sesiones/i.test(entry?.label ?? ''))
+
+  if (
+    single?.memberPrice &&
+    single?.nonMemberPrice &&
+    bundle?.memberPrice &&
+    bundle?.nonMemberPrice
+  ) {
+    return `La sesión suelta cuesta ${single.memberPrice} para socios y ${single.nonMemberPrice} para no socios. También ofrecemos bono de 5 sesiones por ${bundle.memberPrice} (socios) o ${bundle.nonMemberPrice} (no socios).`
+  }
+
+  return DEFAULT_FISIOTERAPIA_PRICE_ANSWER
+}
+
+const getTarifasPriceAnswer = () => {
+  const plans = Array.isArray(localAdminContent.pricingPlans)
+    ? localAdminContent.pricingPlans
+    : []
+  const withPrice = plans
+    .map((plan) => ({
+      plan,
+      label: normalizePlanLabel(plan?.name),
+      value: parsePriceValue(plan?.price),
+    }))
+    .filter((entry) => entry.label && entry.value !== null)
+
+  const guided = withPrice.filter((entry) => /grupos reducidos/i.test(entry.plan.name ?? ''))
+  const open = withPrice.filter((entry) => /solo open/i.test(entry.plan.name ?? ''))
+  const openBase = open.find((entry) => /^base$/i.test(entry.label))
+  const openPlus = open.find((entry) => /^plus$/i.test(entry.label))
+
+  if (!guided.length || !openBase || !openPlus) {
+    return DEFAULT_TARIFAS_PRICE_ANSWER
+  }
+
+  const guidedMin = guided.reduce(
+    (min, entry) => (entry.value < min.value ? entry : min),
+    guided[0],
+  )
+  const guidedMax = guided.reduce(
+    (max, entry) => (entry.value > max.value ? entry : max),
+    guided[0],
+  )
+
+  return `Las tarifas de grupos reducidos empiezan en ${formatPriceValue(guidedMin.value)} € al mes (plan ${guidedMin.label}) y llegan a ${formatPriceValue(guidedMax.value)} € (plan ${guidedMax.label}). La sala open va desde ${formatPriceValue(openBase.value)} € (${openBase.label}) hasta ${formatPriceValue(openPlus.value)} € (${openPlus.label}).`
+}
+
+const getPricingPolicyAnswer = () => {
+  const raw =
+    typeof localAdminContent.pricingPolicy === 'string'
+      ? localAdminContent.pricingPolicy.trim()
+      : ''
+  const policy = raw.replace(/[.\s]+$/, '')
+
+  if (!policy) {
+    return `${DEFAULT_PRICING_POLICY} desde la fecha de compra.`
+  }
+
+  return `${policy} desde la fecha de compra.`
+}
+
 const getFisioterapiaFaqSchema = () => ({
   '@type': 'FAQPage',
   mainEntity: [
@@ -234,7 +337,7 @@ const getFisioterapiaFaqSchema = () => ({
       name: '¿Cuánto cuesta una sesión de fisioterapia deportiva en Ciudad Real?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'La sesión suelta cuesta 35 € para socios y 40 € para no socios. También ofrecemos bono de 5 sesiones por 150 € (socios) o 175 € (no socios).',
+        text: getFisioterapiaPriceAnswer(),
       },
     },
     {
@@ -256,35 +359,39 @@ const getFisioterapiaFaqSchema = () => ({
   ],
 })
 
-const getTarifasFaqSchema = () => ({
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: '¿Cuánto cuesta entrenar en Atlas Center Ciudad Real?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Las tarifas de grupos reducidos empiezan en 50 € al mes (plan Basic) y llegan a 110 € (plan Olympo). La sala open va desde 50 € (Base) hasta 60 € (Plus).',
+const getTarifasFaqSchema = (contactPage) => {
+  const phone = contactPage?.phones?.[0] || localAdminContent.contactPage?.phones?.[0] || '616 725 294'
+
+  return {
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: '¿Cuánto cuesta entrenar en Atlas Center Ciudad Real?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: getTarifasPriceAnswer(),
+        },
       },
-    },
-    {
-      '@type': 'Question',
-      name: '¿Puedo probar una clase antes de apuntarme?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Sí. Ofrecemos una primera clase guiada para conocer tu nivel y proponerte una ruta de progresión. Escríbenos por el formulario de contacto o llámanos al 616 725 294.',
+      {
+        '@type': 'Question',
+        name: '¿Puedo probar una clase antes de apuntarme?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `Sí. Ofrecemos una primera clase guiada para conocer tu nivel y proponerte una ruta de progresión. Escríbenos por el formulario de contacto o llámanos al ${phone}.`,
+        },
       },
-    },
-    {
-      '@type': 'Question',
-      name: '¿Cuánto tiempo tengo para gastar un bono?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Todos los bonos se deben gastar en un plazo máximo de 30 días desde la fecha de compra.',
+      {
+        '@type': 'Question',
+        name: '¿Cuánto tiempo tengo para gastar un bono?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: getPricingPolicyAnswer(),
+        },
       },
-    },
-  ],
-})
+    ],
+  }
+}
 
 const SERVICE_BY_PATH = {
   '/fisioterapia': {
@@ -400,7 +507,7 @@ function RouteSeo({ brand, contactPage, schedule }) {
         ? [{ ...getBreadcrumbSchema(seoPath, canonicalUrl) }]
         : []),
       ...(SERVICE_BY_PATH[seoPath] ? [SERVICE_BY_PATH[seoPath]] : []),
-      ...(FAQ_BY_PATH[seoPath] ? [FAQ_BY_PATH[seoPath]()] : []),
+      ...(FAQ_BY_PATH[seoPath] ? [FAQ_BY_PATH[seoPath](contactPage)] : []),
     ],
   }
 
