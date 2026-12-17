@@ -18,7 +18,7 @@ All tasks share these tokens (T1 creates them in `src/styles/tokens.css`; T2–T
 - Motion: `--ease-spring: cubic-bezier(0.22, 1, 0.36, 1)`, `--dur-hover: 200ms`, `--dur-reveal: 640ms`. Respect `prefers-reduced-motion`.
 - Accent/glow: `--glow-accent: rgba(125, 170, 79, 0.32)`, `--glow-accent-soft: rgba(125, 170, 79, 0.16)`. Every effect uses the site green/graphite palette; no purple/pink defaults.
 - Buttons: primary soft green gradient (top `--btn-green-top: #2f7618` down to `--btn-green`) with inset top highlight + soft green shadow (`--btn-green-shadow`, `--btn-green-shadow-hover`); secondary/ghost is glass; hover lifts 2px, press scales 0.98; buttons are sentence case (no uppercase), weight 600, tracking 0.
-- Headings: Manrope (`--font-body`), weight 700, letter-spacing -0.02em, line-height 1.08, sentence case (remove uppercase transform from `.section-head__title`). Keep `--font-display` (Bebas Neue) only for intentional accents already explicit (price amounts, footer wordmark, loading state).
+- Headings (superseded by L8): the Manrope/sentence-case experiment was reverted; the original Bebas Neue display typography, uppercase section titles and uppercase button typography are restored (soft-glass styling stays).
 - Surfaces: translucent glass fill + 1px `--glass-border` hairline + `--elevation-rest`, hover `--elevation-hover` + translateY(-2px). Modals/lightbox/drawer/floating/mobile bar get `backdrop-filter` + `-webkit-backdrop-filter` with `--glass-blur` and `--radius-overlay`.
 - Motion on static pages: `Reveal` entrance + small stagger (60–90ms) for card groups; one signature image per page with toned-down GlowMedia; no layout changes.
 
@@ -28,6 +28,7 @@ All tasks share these tokens (T1 creates them in `src/styles/tokens.css`; T2–T
 - T2 [S1, S2, S3] — Glass surfaces & overlays (pricing/contact, floating, header, footer) — route: subagent gentle-ai-worker — commit: 00be97f
 - T3 [S1, S2, S3] — Effects harmonization & palette tokens (sections + ui effects) — route: subagent gentle-ai-worker — commit: dbda7a2
 - T4 [S1, S2, S3] — Reveal motion on static pages + dead-code cleanup — route: subagent gentle-ai-worker — commit: ce3d523
+- T5 [S1, S2, S3] — Verification fixes: restore original display typography (L8), GlowMedia signature figures, reveal duration — route: subagent gentle-ai-worker — commit: 341790f
 
 Slice boundary: T1+T2 = 496 authored lines (first reviewable slice, commits 58038f0 + 00be97f); T3+T4 follow as the second slice (dbda7a2 + ce3d523).
 
@@ -39,3 +40,5 @@ Slice boundary: T1+T2 = 496 authored lines (first reviewable slice, commits 5803
 - L4 (user): "vale, me gusta la direccion. EN cuanto a lo de apple, me referia al estilo limpio, pulcro que tienen, mas que a la paleta de colores"
 - L5 (evidence): audit by gentle-ai-explore (2026-12-17): flat treatments at `src/styles/base.css:190-268` (buttons), `src/styles/pricing-contact.css:53-66,256-270` (cards), `:488-535` (inputs), `:186-228` (schedule), `:594-606` (lightbox no blur); dynamic components at HeroSection (`BorderGlow`), TrainingSection (`GlowMedia`), TrainersSection (`BounceCards`/`FlipCard`), CarouselSection (`DepthCarousel`), hero `SplitFlapText`; Reveal absent from Fisio/Pilates/Pricing/Contact/NotFound; hardcoded purple/pink defaults in `BorderGlow.jsx:66-72`/`BorderGlow.css:61-70`; radius drift 5–28px; glass only in header (`header-hero.css:16-18`); `src/App.css` unused.
 - L6 (evidence): all four writers completed without committing; parent ran `npm run lint` (clean exit) and `npm run build` (vite + ssr + prerender all 7 routes OK, exit 0); production preview screenshots checked on Home, Tarifas y horarios, Contacto and Fisioterapia with no horizontal overflow (`scrollWidth == innerWidth`); commits 58038f0 (T1), 00be97f (T2), dbda7a2 (T3), ce3d523 (T4) on `feat/visual-uplift-soft-glass`.
+- L7 (evidence): independent gentle-ai-verify returned S1 PASS, S2 PASS, S3 FAIL: uppercase still applied to section/card headings, `.contact-float__pill` button still uppercase/800, static pages (Fisio/Pilates) lacking the signed GlowMedia image, `.reveal` using `--dur-slow` instead of `--dur-reveal`. T5 fixes these; verify after fix.
+- L8 (user requirement change): "sinceramente, me gustaba más la tipografia de antes." → se revierte la tipografía a Bebas Neue en títulos y mayúsculas en botones/eyebrows; se mantiene el resto del lenguaje soft-glass. T5: GlowMedia en fotos de Fisio/Pilates + `.reveal` con `--dur-reveal` + tipografía original restaurada (commit 341790f); lint + build verdes.
