@@ -236,7 +236,7 @@ function WeeklyAgenda({ schedule = [], variant = 'full' }) {
 
   if (isCompact) {
     return (
-      <Reveal as="section" className="section week-agenda-section" aria-labelledby={headingId}>
+      <Reveal as="section" id="horarios" className="section week-agenda-section" aria-labelledby={headingId}>
         <div className="container">{card}</div>
       </Reveal>
     )
