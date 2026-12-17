@@ -1,0 +1,44 @@
+/* Spotlight de cursor sobre cards (T6).
+   Overlay en ::before, que está libre en todas las cards objetivo; las cards con
+   pseudo-elementos propios (p. ej. .modalities__card::after para el gradiente
+   de lectura) conservan su capa intacta. Las coordenadas --spot-x/--spot-y
+   las actualiza Spotlight.jsx por rAF; sin ellas el radial queda fuera de caja
+   y es invisible. Guardado por hover + reduced-motion: en táctil o con
+   movimiento reducido las cards se ven exactamente igual que antes. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :where(
+      [data-spotlight],
+      .price-card,
+      .modalities__card,
+      .mini-card,
+      .service__block--card,
+      .contact__block,
+      .trainer-card,
+      .flip-card
+    ) {
+    position: relative;
+  }
+
+  :where(
+      [data-spotlight],
+      .price-card,
+      .modalities__card,
+      .mini-card,
+      .service__block--card,
+      .contact__block,
+      .trainer-card,
+      .flip-card
+    )::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      220px circle at var(--spot-x, -9999px) var(--spot-y, -9999px),
+      var(--glow-accent-soft),
+      transparent 72%
+    );
+  }
+}

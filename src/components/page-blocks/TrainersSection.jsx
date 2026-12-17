@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
+import { createPortal, flushSync } from 'react-dom'
 import { Link } from 'react-router-dom'
 import BounceCards from '../ui/BounceCards'
 import FlipCard from '../ui/FlipCard'
@@ -178,6 +178,18 @@ const buildFanTransforms = (count, { maxOffset, maxRotation }) => {
 const FLIP_DELAY = 520
 const CLOSE_DELAY = 640
 
+const canUseViewTransition = () => {
+  if (typeof document === 'undefined' || typeof document.startViewTransition !== 'function') {
+    return false
+  }
+
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return true
+  }
+
+  return !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
 function TrainersSection({
   trainers,
   headingLevel = 'h2',
@@ -190,6 +202,7 @@ function TrainersSection({
   layout = 'grid',
 }) {
   const [active, setActive] = useState(null)
+  const [vtSource, setVtSource] = useState(null)
   const [flightTransform, setFlightTransform] = useState(null)
   const [transEnabled, setTransEnabled] = useState(false)
   const [settled, setSettled] = useState(false)
@@ -251,6 +264,15 @@ function TrainersSection({
     }
 
     const trigger = event.currentTarget
+    const rect = trigger.getBoundingClientRect()
+    const index = trainerList.findIndex((item) => item.name === trainer.name)
+    const viewTransitionName = `trainer-media-${index >= 0 ? index : 0}`
+    const useViewTransition = canUseViewTransition()
+    const openState = {
+      trainer,
+      rect,
+      viewTransitionName: useViewTransition ? viewTransitionName : undefined,
+    }
 
     triggerRef.current = trigger
     closingRef.current = false
@@ -259,7 +281,31 @@ function TrainersSection({
     setTransEnabled(false)
     setSettled(false)
     setFlipped(false)
-    setActive({ trainer, rect: trigger.getBoundingClientRect() })
+
+    if (!useViewTransition) {
+      setActive(openState)
+      return
+    }
+
+    // La imagen de la card debe llevar el nombre antes de capturar el estado
+    // "viejo"; ya dentro de la transición se le quita y se le pone a la del modal.
+    try {
+      flushSync(() => {
+        setVtSource({ trainerName: trainer.name, viewTransitionName })
+      })
+
+      const transition = document.startViewTransition(() => {
+        flushSync(() => {
+          setVtSource(null)
+          setActive(openState)
+        })
+      })
+
+      transition?.finished?.catch(() => {})
+    } catch {
+      setVtSource(null)
+      setActive({ ...openState, viewTransitionName: undefined })
+    }
   }
 
   // El <dialog> tiene que estar abierto antes de medir la tarjeta: con
@@ -421,6 +467,11 @@ function TrainersSection({
           <div className="trainers-grid">
             {trainerList.map((trainer, index) => {
               const isSource = active?.trainer.name === trainer.name
+              const vtName =
+                vtSource?.trainerName === trainer.name ? vtSource.viewTransitionName : undefined
+              const imageStyle = vtName
+                ? { ...trainerImagePositions[trainer.name], viewTransitionName: vtName }
+                : trainerImagePositions[trainer.name]
               const nameHint = (
                 <>
                   <span className="trainer-card__name">{trainer.name}</span>
@@ -466,7 +517,7 @@ function TrainersSection({
                               decoding="async"
                               width="1200"
                               height="1600"
-                              style={trainerImagePositions[trainer.name]}
+                              style={imageStyle}
                             />
                           </GlowMedia>
                         ) : (
@@ -477,7 +528,7 @@ function TrainersSection({
                             decoding="async"
                             width="1200"
                             height="1600"
-                            style={trainerImagePositions[trainer.name]}
+                            style={imageStyle}
                           />
                         )}
                         {nameAsLabel ? (
@@ -559,7 +610,14 @@ function TrainersSection({
                         decoding="async"
                         width="1200"
                         height="1600"
-                        style={trainerImagePositions[active.trainer.name]}
+                        style={
+                          active.viewTransitionName
+                            ? {
+                                ...trainerImagePositions[active.trainer.name],
+                                viewTransitionName: active.viewTransitionName,
+                              }
+                            : trainerImagePositions[active.trainer.name]
+                        }
                       />
                       {nameAsLabel ? (
                         <div className="trainer-card__caption">
