@@ -26,28 +26,6 @@
   gap: var(--space-3);
 }
 
-/* Hairline de progreso de scroll bajo el header fijo. */
-.scroll-progress {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  z-index: 1;
-  height: 2px;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.scroll-progress__bar {
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform-origin: left center;
-  background: linear-gradient(90deg, var(--accent-600), var(--accent-400) 55%, var(--accent-300));
-  box-shadow: 0 0 8px var(--glow-accent-soft);
-  will-change: transform;
-}
-
 /* Píldora de estado en vivo (compartida por header y flotante). */
 .live-status {
   display: inline-flex;

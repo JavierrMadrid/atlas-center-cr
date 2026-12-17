@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import Icon from '../ui/Icon'
 import { RouteNavLink } from '../ui/RouteLink'
-import ScrollProgress from '../ui/ScrollProgress'
 import { toTelHref, toWhatsAppHref } from '../../utils/phone'
 import { getOpeningStatus } from '../../utils/openingStatus'
 
@@ -132,7 +131,6 @@ function SiteHeader({ brandName, brandLogoSrc, phone, schedule }) {
 
   return (
     <header className="site-header">
-      <ScrollProgress />
       <RouteNavLink className="site-header__brand" to="/" onClick={closeMenu}>
         {brandLogoSrc ? (
           <img
