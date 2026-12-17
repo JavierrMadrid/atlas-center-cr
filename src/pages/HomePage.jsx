@@ -50,9 +50,9 @@ function HomePage({ content }) {
       <PageShell className="home-page">
         <ValueStrip />
         <TrainingSection programs={trainingPrograms} />
+        <WeeklyAgenda schedule={content.schedule} variant="compact" />
         <CarouselSection images={carouselImages} />
         <PhysioHomeSection prices={physiotherapyPrices} />
-        <WeeklyAgenda schedule={content.schedule} variant="compact" />
         <TrainersSection
           trainers={trainers}
           headingTitle="El equipo"
