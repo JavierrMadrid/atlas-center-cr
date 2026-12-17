@@ -36,6 +36,10 @@ const DepthCarousel = ({
   showControls = true,
   showIndicators = true,
   onChange,
+  onOpen,
+  viewTransitionName = '',
+  transitionIndex = null,
+  hideTransitionName = false,
   className = '',
 }) => {
   const data = useMemo(() => (Array.isArray(items) ? items : []).map(normalizeItem), [items])
@@ -52,8 +56,10 @@ const DepthCarousel = ({
   const scaleRef = useRef(1)
   const cfgRef = useRef({})
   const onChangeRef = useRef(onChange)
+  const onOpenRef = useRef(onOpen)
 
   const dragRef = useRef(null)
+  const suppressClickRef = useRef(false)
   const autoTimerRef = useRef(null)
   const reducedRef = useRef(false)
 
@@ -62,6 +68,7 @@ const DepthCarousel = ({
 
   useEffect(() => {
     onChangeRef.current = onChange
+    onOpenRef.current = onOpen
     cfgRef.current = {
       count,
       depth,
@@ -219,6 +226,7 @@ const DepthCarousel = ({
   }, [layout])
 
   const onPointerDown = useCallback((e) => {
+    suppressClickRef.current = false
     const cfg = cfgRef.current
     if (cfg.count < 2) return
     tweenRef.current?.kill()
@@ -242,6 +250,7 @@ const DepthCarousel = ({
       const dx = e.clientX - drag.x
       if (!drag.moved && Math.abs(dx) > 4) {
         drag.moved = true
+        suppressClickRef.current = true
         rootRef.current?.setPointerCapture(drag.id)
       }
       if (!drag.moved) return
@@ -284,9 +293,13 @@ const DepthCarousel = ({
 
   const onCardClick = useCallback(
     (index) => {
-      if (dragRef.current?.moved) return
+      if (dragRef.current?.moved || suppressClickRef.current) {
+        suppressClickRef.current = false
+        return
+      }
       setFocus(index, true)
       announce(index)
+      onOpenRef.current?.(index)
     },
     [announce, setFocus],
   )
@@ -346,6 +359,8 @@ const DepthCarousel = ({
     [],
   )
 
+  const transitionNameIndex = transitionIndex ?? active
+
   return (
     <div
       ref={rootRef}
@@ -370,11 +385,21 @@ const DepthCarousel = ({
             style={{ width: cardWidth, height: cardHeight, borderRadius: radius }}
             role="group"
             aria-roledescription="diapositiva"
-            aria-label={`${i + 1} de ${count}`}
+            aria-label={`${i + 1} de ${count}${onOpen ? '. Ver imagen ampliada' : ''}`}
             onClick={() => onCardClick(i)}
           >
             <div className="depth-carousel__media">
-              <img className="depth-carousel__img" src={item.image} alt={item.alt || ''} draggable={false} />
+              <img
+                className="depth-carousel__img"
+                src={item.image}
+                alt={item.alt || ''}
+                draggable={false}
+                style={
+                  viewTransitionName && !hideTransitionName && transitionNameIndex === i
+                    ? { viewTransitionName }
+                    : undefined
+                }
+              />
               <span
                 className="depth-carousel__tint"
                 ref={(el) => (overlayRefs.current[i] = el)}

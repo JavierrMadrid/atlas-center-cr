@@ -1,0 +1,211 @@
+/* <dialog> en modo modal: el navegador lo pone en el top layer y deja el resto
+   del documento inerte. Aquí solo queda el encuadre visual del lightbox. */
+.gallery-lightbox {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding:
+    max(var(--space-6), env(safe-area-inset-top))
+    max(var(--space-5), env(safe-area-inset-right))
+    max(var(--space-6), env(safe-area-inset-bottom))
+    max(var(--space-5), env(safe-area-inset-left));
+  border: 0;
+  background: color-mix(in srgb, var(--ink-950, #0a0c0d) 82%, transparent);
+  backdrop-filter: var(--glass-blur, blur(20px) saturate(160%));
+  -webkit-backdrop-filter: var(--glass-blur, blur(20px) saturate(160%));
+  color: var(--text, #d5dbdf);
+  cursor: zoom-out;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Ojo: display solo con [open]; si se pone a secas, el diálogo cerrado se
+   seguiría viendo porque el autor gana al display:none del user agent. */
+.gallery-lightbox[open] {
+  display: grid;
+  place-items: center;
+}
+
+.gallery-lightbox::backdrop {
+  background: transparent;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.gallery-lightbox__frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'prev figure next';
+  align-items: center;
+  gap: clamp(0.5rem, 2vw, 1.25rem);
+  width: min(100%, 1120px);
+  max-height: 100%;
+  cursor: default;
+}
+
+.gallery-lightbox__figure {
+  grid-area: figure;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+}
+
+.gallery-lightbox__img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(72dvh, 720px);
+  object-fit: contain;
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.09));
+  border-radius: var(--radius-overlay, 24px);
+  background: var(--surface-solid, #14181a);
+  box-shadow: var(--elevation-overlay);
+}
+
+.gallery-lightbox__caption {
+  max-width: min(100%, 56ch);
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.09));
+  border-radius: var(--radius-pill, 999px);
+  background: var(--glass-bg-strong, rgba(20, 24, 26, 0.76));
+  backdrop-filter: var(--glass-blur, blur(20px) saturate(160%));
+  -webkit-backdrop-filter: var(--glass-blur, blur(20px) saturate(160%));
+  color: var(--text, #d5dbdf);
+  font-size: 0.95rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.gallery-lightbox__close {
+  position: fixed;
+  top: max(var(--space-4), env(safe-area-inset-top));
+  right: max(var(--space-5), env(safe-area-inset-right));
+  z-index: 2;
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--glass-border-strong, rgba(255, 255, 255, 0.16));
+  border-radius: var(--radius-pill, 999px);
+  background: var(--glass-bg-strong, rgba(20, 24, 26, 0.76));
+  color: var(--heading, #f5f7f8);
+  backdrop-filter: var(--glass-blur, blur(20px) saturate(160%));
+  -webkit-backdrop-filter: var(--glass-blur, blur(20px) saturate(160%));
+  box-shadow: var(--elevation-rest);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-hover, 200ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    color var(--dur-hover, 200ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    box-shadow var(--dur-hover, 200ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.gallery-lightbox__close:hover,
+.gallery-lightbox__arrow:hover {
+  border-color: var(--accent, #7daa4f);
+  box-shadow: var(--elevation-hover);
+}
+
+.gallery-lightbox__close:focus-visible,
+.gallery-lightbox__arrow:focus-visible {
+  outline: 2px solid var(--accent-400, rgba(125, 170, 79, 0.7));
+  outline-offset: 3px;
+}
+
+.gallery-lightbox__close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.gallery-lightbox__arrow {
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--glass-border-strong, rgba(255, 255, 255, 0.16));
+  border-radius: var(--radius-pill, 999px);
+  background: var(--glass-bg, rgba(20, 24, 26, 0.58));
+  color: var(--heading, #f5f7f8);
+  backdrop-filter: var(--glass-blur, blur(20px) saturate(160%));
+  -webkit-backdrop-filter: var(--glass-blur, blur(20px) saturate(160%));
+  box-shadow: var(--elevation-rest);
+  cursor: pointer;
+  transition:
+    background var(--dur-hover, 200ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color var(--dur-hover, 200ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    box-shadow var(--dur-hover, 200ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.gallery-lightbox__arrow:hover {
+  background: var(--glass-bg-strong, rgba(20, 24, 26, 0.76));
+}
+
+.gallery-lightbox__arrow:active {
+  transform: scale(0.96);
+}
+
+.gallery-lightbox__arrow--prev {
+  grid-area: prev;
+}
+
+.gallery-lightbox__arrow--next {
+  grid-area: next;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(gallery-lightbox-media),
+  ::view-transition-new(gallery-lightbox-media) {
+    animation-duration: 280ms;
+    animation-timing-function: var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery-lightbox {
+    padding:
+      calc(var(--space-7, 3rem) + env(safe-area-inset-top))
+      max(var(--space-4), env(safe-area-inset-right))
+      max(var(--space-5), env(safe-area-inset-bottom))
+      max(var(--space-4), env(safe-area-inset-left));
+  }
+
+  .gallery-lightbox__frame {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'figure figure'
+      'prev next';
+    gap: var(--space-3);
+    align-content: center;
+  }
+
+  .gallery-lightbox__img {
+    max-height: min(62dvh, 560px);
+  }
+
+  .gallery-lightbox__arrow--prev {
+    justify-self: start;
+  }
+
+  .gallery-lightbox__arrow--next {
+    justify-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-lightbox__close,
+  .gallery-lightbox__arrow {
+    transition: none;
+  }
+
+  .gallery-lightbox__arrow:active {
+    transform: none;
+  }
+}
