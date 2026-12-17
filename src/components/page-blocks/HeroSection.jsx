@@ -1,8 +1,5 @@
 import BorderGlow from '../ui/BorderGlow'
-import { RouteLink } from '../ui/RouteLink'
-import Icon from '../ui/Icon'
 import SplitFlapText from '../ui/SplitFlapText'
-import HeroDepthImage from '../ui/HeroDepthImage'
 import { HERO_IMAGE_ALT, HERO_IMAGE_SRC } from '../../config/media'
 
 const HERO_SUBTEXT =
@@ -45,21 +42,6 @@ function HeroSection({ brand }) {
             ))}
           </h1>
           <p className="hero__text">{brand.heroSubtext || HERO_SUBTEXT}</p>
-          <div className="hero__actions">
-            <RouteLink
-              className="btn btn--primary"
-              to={brand.primaryActionTarget || '/#entrenamientos'}
-            >
-              <Icon name="arrowRight" size={16} className="btn__icon" />
-              {brand.primaryActionLabel || 'Ver entrenamientos'}
-            </RouteLink>
-            <RouteLink
-              className="btn btn--ghost"
-              to={brand.secondaryActionTarget || '/tarifas-horarios'}
-            >
-              {brand.secondaryActionLabel || 'Consulta tarifas'}
-            </RouteLink>
-          </div>
         </div>
 
         <BorderGlow
@@ -73,11 +55,13 @@ function HeroSection({ brand }) {
           coneSpread={24}
           colors={['#7daa4f', '#4d7c28', '#9cc26a']}
         >
-          <HeroDepthImage
+          <img
             src={HERO_IMAGE_SRC}
             alt={HERO_IMAGE_ALT}
-            width={1600}
-            height={1379}
+            width="1600"
+            height="1379"
+            fetchPriority="high"
+            decoding="async"
           />
           <span className="hero__media-shade" aria-hidden="true" />
         </BorderGlow>
