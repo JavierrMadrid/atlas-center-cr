@@ -12,9 +12,7 @@
     max(var(--space-6), env(safe-area-inset-bottom))
     max(var(--space-5), env(safe-area-inset-left));
   border: 0;
-  background: color-mix(in srgb, var(--ink-950, #0a0c0d) 82%, transparent);
-  backdrop-filter: var(--glass-blur, blur(20px) saturate(160%));
-  -webkit-backdrop-filter: var(--glass-blur, blur(20px) saturate(160%));
+  background: rgba(8, 10, 11, 0.94);
   color: var(--text, #d5dbdf);
   cursor: zoom-out;
   overflow: hidden;
@@ -64,20 +62,18 @@
   max-width: 100%;
   max-height: min(72dvh, 720px);
   object-fit: contain;
-  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.09));
+  border: 1px solid var(--border);
   border-radius: var(--radius-overlay, 24px);
-  background: var(--surface-solid, #14181a);
-  box-shadow: var(--elevation-overlay);
+  background: var(--surface);
+  box-shadow: none;
 }
 
 .gallery-lightbox__caption {
   max-width: min(100%, 56ch);
   padding: 0.55rem 1rem;
-  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.09));
+  border: 1px solid var(--border);
   border-radius: var(--radius-pill, 999px);
-  background: var(--glass-bg-strong, rgba(20, 24, 26, 0.76));
-  backdrop-filter: var(--glass-blur, blur(20px) saturate(160%));
-  -webkit-backdrop-filter: var(--glass-blur, blur(20px) saturate(160%));
+  background: var(--surface);
   color: var(--text, #d5dbdf);
   font-size: 0.95rem;
   line-height: 1.35;
@@ -93,29 +89,29 @@
   height: 3rem;
   display: grid;
   place-items: center;
-  border: 1px solid var(--glass-border-strong, rgba(255, 255, 255, 0.16));
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-pill, 999px);
-  background: var(--glass-bg-strong, rgba(20, 24, 26, 0.76));
+  background: var(--surface);
   color: var(--heading, #f5f7f8);
-  backdrop-filter: var(--glass-blur, blur(20px) saturate(160%));
-  -webkit-backdrop-filter: var(--glass-blur, blur(20px) saturate(160%));
-  box-shadow: var(--elevation-rest);
+  box-shadow: none;
   cursor: pointer;
   transition:
-    border-color var(--dur-hover, 200ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)),
-    color var(--dur-hover, 200ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)),
-    box-shadow var(--dur-hover, 200ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1));
+    border-color var(--dur-hover, 200ms) var(--ease-out),
+    color var(--dur-hover, 200ms) var(--ease-out),
+    background-color var(--dur-hover, 200ms) var(--ease-out);
 }
 
 .gallery-lightbox__close:hover,
-.gallery-lightbox__arrow:hover {
+.gallery-lightbox__arrow:hover,
+.gallery-lightbox__close:focus-visible,
+.gallery-lightbox__arrow:focus-visible {
   border-color: var(--accent, #7daa4f);
-  box-shadow: var(--elevation-hover);
+  background: var(--ink-800);
 }
 
 .gallery-lightbox__close:focus-visible,
 .gallery-lightbox__arrow:focus-visible {
-  outline: 2px solid var(--accent-400, rgba(125, 170, 79, 0.7));
+  outline: 2px solid var(--accent-400, #7daa4f);
   outline-offset: 3px;
 }
 
@@ -130,26 +126,16 @@
   display: grid;
   place-items: center;
   padding: 0;
-  border: 1px solid var(--glass-border-strong, rgba(255, 255, 255, 0.16));
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-pill, 999px);
-  background: var(--glass-bg, rgba(20, 24, 26, 0.58));
+  background: var(--surface);
   color: var(--heading, #f5f7f8);
-  backdrop-filter: var(--glass-blur, blur(20px) saturate(160%));
-  -webkit-backdrop-filter: var(--glass-blur, blur(20px) saturate(160%));
-  box-shadow: var(--elevation-rest);
+  box-shadow: none;
   cursor: pointer;
   transition:
-    background var(--dur-hover, 200ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)),
-    border-color var(--dur-hover, 200ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)),
-    box-shadow var(--dur-hover, 200ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1));
-}
-
-.gallery-lightbox__arrow:hover {
-  background: var(--glass-bg-strong, rgba(20, 24, 26, 0.76));
-}
-
-.gallery-lightbox__arrow:active {
-  transform: scale(0.96);
+    background-color var(--dur-hover, 200ms) var(--ease-out),
+    border-color var(--dur-hover, 200ms) var(--ease-out),
+    color var(--dur-hover, 200ms) var(--ease-out);
 }
 
 .gallery-lightbox__arrow--prev {
@@ -195,9 +181,5 @@
   .gallery-lightbox__close,
   .gallery-lightbox__arrow {
     transition: none;
-  }
-
-  .gallery-lightbox__arrow:active {
-    transform: none;
   }
 }

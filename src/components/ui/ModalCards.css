@@ -1,6 +1,6 @@
 /* ============================================================================
    Modal Cards (React Bits Pro–style expand-to-modal cards)
-   Adapted to Atlas Center tokens: dark graphite, green accent, soft glass.
+   Adapted to Atlas Center tokens: dark graphite, flat surfaces, hairline.
    ========================================================================== */
 
 .modal-cards-root {
@@ -45,29 +45,20 @@
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
-  border: 1px solid var(--glass-border-strong);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-pill);
-  background: var(--glass-bg-strong);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
+  background: var(--ink-850);
   color: var(--heading);
-  box-shadow: var(--elevation-rest);
+  box-shadow: none;
   pointer-events: none;
+  transition:
+    border-color var(--dur-hover) var(--ease-out),
+    background-color var(--dur-hover) var(--ease-out);
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .modal-cards__card:hover .modal-card__expand {
-    border-color: var(--accent);
-    box-shadow: var(--elevation-hover), 0 0 18px -8px var(--glow-accent);
-    transform: scale(1.06);
-  }
-
-  .modal-card__expand {
-    transition:
-      transform var(--dur-hover) var(--ease-spring),
-      border-color var(--dur-hover) var(--ease-spring),
-      box-shadow var(--dur-hover) var(--ease-spring);
-  }
+.modal-cards__card:hover .modal-card__expand {
+  border-color: var(--border-strong);
+  background: var(--ink-800);
 }
 
 /* Backdrop ------------------------------------------------------------------ */
@@ -80,15 +71,7 @@
   place-items: center;
   padding: clamp(1rem, 4vw, 2.5rem);
   overflow-y: auto;
-  background:
-    radial-gradient(
-      62% 58% at var(--modal-gradient-pos, 50% 10%),
-      color-mix(in srgb, var(--modal-gradient, #7daa4f) 26%, transparent),
-      transparent 70%
-    ),
-    rgba(8, 10, 11, 0.78);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: rgba(8, 10, 11, 0.78);
   cursor: pointer;
 }
 
@@ -101,11 +84,9 @@
   width: min(100%, var(--modal-max-width, 768px));
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
-  border: 1px solid var(--glass-border-strong);
+  border: 1px solid var(--border-strong);
   border-radius: var(--modal-radius, 20px);
-  background: var(--glass-bg-strong);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
+  background: var(--ink-900);
   box-shadow: var(--elevation-overlay);
   cursor: auto;
 }
@@ -141,29 +122,21 @@
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
-  border: 1px solid var(--glass-border-strong);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-pill);
-  background: var(--glass-bg-strong);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
+  background: var(--ink-850);
   color: var(--heading);
   cursor: pointer;
-  box-shadow: var(--elevation-rest);
+  box-shadow: none;
+  transition:
+    border-color var(--dur-hover) var(--ease-out),
+    background-color var(--dur-hover) var(--ease-out);
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .modal-cards__close {
-    transition:
-      transform var(--dur-hover) var(--ease-spring),
-      border-color var(--dur-hover) var(--ease-spring),
-      background-color var(--dur-hover) var(--ease-spring);
-  }
-
-  .modal-cards__close:hover {
-    border-color: var(--accent);
-    background: var(--glass-bg);
-    transform: scale(1.05);
-  }
+.modal-cards__close:hover,
+.modal-cards__close:focus-visible {
+  border-color: var(--accent);
+  background: var(--ink-800);
 }
 
 .modal-cards__close:focus-visible {
@@ -185,9 +158,7 @@
 .modal-cards__eyebrow {
   font-size: var(--fs-micro);
   font-weight: 700;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--accent);
+  color: var(--text-soft);
 }
 
 .modal-cards__title {

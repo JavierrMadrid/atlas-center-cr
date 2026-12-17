@@ -4,8 +4,8 @@
 
 .site-footer {
   flex-shrink: 0;
-  border-top: 1px solid var(--glass-border);
-  background: linear-gradient(180deg, var(--ink-900), var(--ink-950));
+  border-top: 1px solid var(--border);
+  background: var(--ink-900);
 }
 
 .site-footer__inner {
@@ -31,7 +31,6 @@
   color: var(--heading);
   font-family: var(--font-display);
   font-size: 1.5rem;
-  letter-spacing: 0.04em;
   line-height: 1;
 }
 
@@ -52,9 +51,8 @@
 .site-footer h3 {
   font-family: var(--font-body);
   font-size: var(--fs-micro);
-  font-weight: 800;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: normal;
   color: var(--text-muted);
   margin-bottom: var(--space-4);
 }
@@ -76,7 +74,8 @@
   transition: color var(--dur-fast) var(--ease-out);
 }
 
-.site-footer__list a:hover {
+.site-footer__list a:hover,
+.site-footer__list a:focus-visible {
   color: var(--accent);
 }
 
@@ -92,25 +91,22 @@
   justify-content: center;
   width: 2.75rem;
   height: 2.75rem;
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  background: var(--glass-bg);
+  background: var(--surface);
   color: var(--text-soft);
-  box-shadow: var(--elevation-rest);
+  box-shadow: none;
   transition:
-    color var(--dur-hover) var(--ease-spring),
-    border-color var(--dur-hover) var(--ease-spring),
-    background-color var(--dur-hover) var(--ease-spring),
-    box-shadow var(--dur-hover) var(--ease-spring),
-    transform var(--dur-hover) var(--ease-spring);
+    color var(--dur-hover) var(--ease-out),
+    border-color var(--dur-hover) var(--ease-out),
+    background-color var(--dur-hover) var(--ease-out);
 }
 
-.site-footer__social-link:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: var(--accent-900);
-  box-shadow: var(--elevation-hover);
-  transform: translateY(-2px);
+.site-footer__social-link:hover,
+.site-footer__social-link:focus-visible {
+  color: var(--heading);
+  border-color: var(--border-strong);
+  background: var(--ink-800);
 }
 
 .site-footer__social-link svg {
@@ -120,7 +116,7 @@
 
 .site-footer__legal {
   margin-top: var(--space-7);
-  border-top: 1px solid var(--glass-border);
+  border-top: 1px solid var(--border);
   padding-top: var(--space-5);
   display: grid;
   gap: var(--space-3);
@@ -131,32 +127,23 @@
   color: var(--text-soft);
   font-size: var(--fs-micro);
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   user-select: none;
 }
 
-.site-footer__legal summary:hover {
+.site-footer__legal summary:hover,
+.site-footer__legal summary:focus-visible {
   color: var(--accent);
 }
 
 .site-footer__legal-item {
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-container);
-  background: var(--glass-bg);
+  background: var(--surface);
   color: var(--text-soft);
   font-size: var(--fs-small);
   line-height: 1.55;
-  box-shadow: var(--elevation-rest);
-  transition:
-    border-color var(--dur-hover) var(--ease-spring),
-    box-shadow var(--dur-hover) var(--ease-spring);
-}
-
-.site-footer__legal-item:hover {
-  border-color: var(--glass-border-strong);
-  box-shadow: var(--elevation-hover);
+  box-shadow: none;
 }
 
 .site-footer__legal-item + .site-footer__legal-item {
@@ -166,14 +153,13 @@
 .site-footer__legal-item h3 {
   margin-bottom: var(--space-2);
   font-size: var(--fs-micro);
-  letter-spacing: 0.12em;
   color: var(--ink-200);
 }
 
 .site-footer__bottom {
   margin-top: var(--space-5);
   padding-top: var(--space-4);
-  border-top: 1px solid var(--glass-border);
+  border-top: 1px solid var(--border);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -181,7 +167,6 @@
   gap: var(--space-3);
   color: var(--text-muted);
   font-size: var(--fs-micro);
-  letter-spacing: 0.06em;
 }
 
 .site-footer__bottom-links {
@@ -197,7 +182,8 @@
   color: var(--text-soft);
 }
 
-.site-footer__bottom-links a:hover {
+.site-footer__bottom-links a:hover,
+.site-footer__bottom-links a:focus-visible {
   color: var(--accent);
 }
 
@@ -217,11 +203,5 @@
   .site-footer__list a,
   .site-footer__bottom-links a {
     min-height: 44px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .site-footer__social-link:hover {
-    transform: none;
   }
 }

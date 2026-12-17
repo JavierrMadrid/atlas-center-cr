@@ -4,13 +4,13 @@ import Reveal from './Reveal.jsx'
 import './WeeklyAgenda.css'
 
 const WEEKDAYS = [
-  { weekday: 0, initial: 'L', name: 'Lunes' },
-  { weekday: 1, initial: 'M', name: 'Martes' },
-  { weekday: 2, initial: 'X', name: 'Miércoles' },
-  { weekday: 3, initial: 'J', name: 'Jueves' },
-  { weekday: 4, initial: 'V', name: 'Viernes' },
-  { weekday: 5, initial: 'S', name: 'Sábado' },
-  { weekday: 6, initial: 'D', name: 'Domingo' },
+  { weekday: 0, short: 'Lun', name: 'Lunes' },
+  { weekday: 1, short: 'Mar', name: 'Martes' },
+  { weekday: 2, short: 'Mié', name: 'Miércoles' },
+  { weekday: 3, short: 'Jue', name: 'Jueves' },
+  { weekday: 4, short: 'Vie', name: 'Viernes' },
+  { weekday: 5, short: 'Sáb', name: 'Sábado' },
+  { weekday: 6, short: 'Dom', name: 'Domingo' },
 ]
 
 const DAY_ALIASES = {
@@ -134,7 +134,7 @@ const buildWeekDays = (schedule) => {
         const definition = WEEKDAYS[weekday]
         byWeekday.set(weekday, {
           weekday,
-          initial: definition.initial,
+          short: definition.short,
           name: definition.name,
           chips: [...chips],
         })
@@ -189,7 +189,7 @@ function WeeklyAgenda({ schedule = [], variant = 'full' }) {
               onClick={() => setActiveIndex(index)}
             >
               <span className="week-agenda__day-letter" aria-hidden="true">
-                {day.initial}
+                {day.short}
               </span>
               <span className="sr-only">{day.name}</span>
             </button>

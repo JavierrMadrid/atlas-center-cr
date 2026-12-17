@@ -11,10 +11,10 @@
   align-content: start;
   max-width: 100%;
   padding: var(--space-5);
-  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.09));
+  border: 1px solid var(--border);
   border-radius: var(--radius-container, 20px);
-  background: var(--glass-bg, rgba(20, 24, 26, 0.58));
-  box-shadow: var(--elevation-rest, 0 1px 0 rgba(255, 255, 255, 0.03), 0 20px 44px -28px rgba(0, 0, 0, 0.9));
+  background: var(--surface);
+  box-shadow: none;
 }
 
 .price-marquee__sessions {
@@ -40,14 +40,14 @@
   height: 2.5rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  background: var(--accent-900);
-  color: var(--accent);
+  background: var(--ink-900);
+  color: var(--text-soft);
 }
 
 .price-marquee__icon--guest {
-  background: var(--surface-contrast);
+  background: var(--ink-900);
   color: var(--text-soft);
-  border-color: var(--border-strong);
+  border-color: var(--border);
 }
 
 .price-marquee__info {
@@ -58,7 +58,7 @@
 .price-marquee__price {
   color: var(--heading);
   font-weight: 700;
-  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
   line-height: 1.25;
 }
 
