@@ -59,6 +59,53 @@ body::before {
   pointer-events: none;
 }
 
+/* Ambiente vivo: aurora grafito/verde muy lenta tras el contenido. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 45% at 18% 20%, rgba(125, 170, 79, 0.15), transparent 70%),
+    radial-gradient(42% 48% at 82% 12%, rgba(93, 104, 110, 0.2), transparent 72%),
+    radial-gradient(46% 50% at 70% 86%, rgba(42, 106, 19, 0.12), transparent 74%),
+    radial-gradient(38% 42% at 10% 84%, rgba(60, 69, 74, 0.18), transparent 72%);
+  opacity: 0.9;
+  transform: translate3d(0, 0, 0) scale(1.08);
+  animation: atlasAurora 42s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Grano de película muy sutil (feTurbulence inline, sin peticiones). */
+html::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='160'%20viewBox='0%200%20160%20160'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.9'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='saturate'%20values='0'/%3E%3C/filter%3E%3Crect%20width='160'%20height='160'%20filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+@keyframes atlasAurora {
+  0% {
+    transform: translate3d(-2%, -1.5%, 0) scale(1.08);
+  }
+  to {
+    transform: translate3d(2%, 1.5%, 0) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+}
+
 input,
 textarea,
 select,

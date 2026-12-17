@@ -103,6 +103,14 @@
   background: var(--glass-bg-strong);
 }
 
+.contact-float__status {
+  justify-self: start;
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.25;
+}
+
 .contact-float__text {
   color: var(--text-soft);
   font-size: var(--fs-small);

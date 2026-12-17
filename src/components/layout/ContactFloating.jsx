@@ -1,10 +1,27 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../ui/Icon'
 import { toTelHref, toWhatsAppHref } from '../../utils/phone'
+import { getOpeningStatus } from '../../utils/openingStatus'
 
-function ContactFloating({ contact }) {
+function ContactFloating({ contact, schedule }) {
   const [collapsed, setCollapsed] = useState(false)
+  const [openingStatus, setOpeningStatus] = useState(null)
+
+  useEffect(() => {
+    if (!schedule) {
+      return undefined
+    }
+
+    const updateStatus = () => {
+      setOpeningStatus(getOpeningStatus(schedule, new Date()))
+    }
+
+    updateStatus()
+    const intervalId = window.setInterval(updateStatus, 60_000)
+
+    return () => window.clearInterval(intervalId)
+  }, [schedule])
 
   const primaryPhone = contact?.phones?.[0] || ''
   const telHref = toTelHref(primaryPhone)
@@ -46,6 +63,17 @@ function ContactFloating({ contact }) {
               <Icon name="caretDown" size={16} />
             </button>
           </div>
+
+          {openingStatus ? (
+            <p
+              className={`live-status contact-float__status live-status--${
+                openingStatus.open ? 'open' : 'closed'
+              }`}
+            >
+              <span className="live-status__dot" aria-hidden="true" />
+              <span className="live-status__text">{openingStatus.label}</span>
+            </p>
+          ) : null}
 
           <p className="contact-float__text">{description}</p>
 

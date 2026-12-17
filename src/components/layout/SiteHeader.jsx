@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import Icon from '../ui/Icon'
 import { RouteNavLink } from '../ui/RouteLink'
+import ScrollProgress from '../ui/ScrollProgress'
 import { toTelHref, toWhatsAppHref } from '../../utils/phone'
+import { getOpeningStatus } from '../../utils/openingStatus'
 
 const pageLinks = [
   { to: '/', label: 'Inicio', icon: 'home' },
@@ -26,10 +28,11 @@ const buildSocialLinks = (phone) => {
   ]
 }
 
-function SiteHeader({ brandName, brandLogoSrc, phone }) {
+function SiteHeader({ brandName, brandLogoSrc, phone, schedule }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const location = useLocation()
   const [previousPath, setPreviousPath] = useState(location.pathname)
+  const [openingStatus, setOpeningStatus] = useState(null)
   const drawerRef = useRef(null)
 
   const closeMenu = () => setIsMenuOpen(false)
@@ -39,6 +42,23 @@ function SiteHeader({ brandName, brandLogoSrc, phone }) {
     setPreviousPath(location.pathname)
     setIsMenuOpen(false)
   }
+
+  // Estado en vivo del horario: se calcula tras montar para no romper la
+  // hidratación SSR y se refresca cada minuto.
+  useEffect(() => {
+    if (!schedule) {
+      return undefined
+    }
+
+    const updateStatus = () => {
+      setOpeningStatus(getOpeningStatus(schedule, new Date()))
+    }
+
+    updateStatus()
+    const intervalId = window.setInterval(updateStatus, 60_000)
+
+    return () => window.clearInterval(intervalId)
+  }, [schedule])
 
   // <dialog> + showModal(): el navegador se encarga del top layer, del fondo
   // inerte, de Esc y de devolver el foco al botón que lo abrió.
@@ -112,6 +132,7 @@ function SiteHeader({ brandName, brandLogoSrc, phone }) {
 
   return (
     <header className="site-header">
+      <ScrollProgress />
       <RouteNavLink className="site-header__brand" to="/" onClick={closeMenu}>
         {brandLogoSrc ? (
           <img
@@ -136,6 +157,16 @@ function SiteHeader({ brandName, brandLogoSrc, phone }) {
       </nav>
 
       <div className="site-header__right">
+        {openingStatus ? (
+          <span
+            className={`live-status site-header__status live-status--${
+              openingStatus.open ? 'open' : 'closed'
+            }`}
+          >
+            <span className="live-status__dot" aria-hidden="true" />
+            <span className="live-status__text">{openingStatus.label}</span>
+          </span>
+        ) : null}
         <nav className="site-header__social" aria-label="Redes sociales">
           {socialLinks.slice(0, 2).map((link) => (
             <a
