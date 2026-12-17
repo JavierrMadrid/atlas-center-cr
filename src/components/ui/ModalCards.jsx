@@ -207,9 +207,6 @@ function ModalCards({
             <p className="modal-cards__eyebrow">Modalidad</p>
             <h2 className="modal-cards__title">{activeCard.title}</h2>
           </div>
-          {activeCard.description ? (
-            <p className="modal-cards__description">{activeCard.description}</p>
-          ) : null}
         </div>
       </motion.div>
     </motion.div>
