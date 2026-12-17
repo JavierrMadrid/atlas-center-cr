@@ -15,6 +15,7 @@
 
 .modal-cards__card {
   cursor: pointer;
+  overflow: hidden;
 }
 
 /* Keep the display face now that the card title is a span inside the button role. */

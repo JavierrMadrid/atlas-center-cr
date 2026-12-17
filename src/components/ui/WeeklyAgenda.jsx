@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState } from 'react'
+import { useId, useMemo, useState } from 'react'
 import Icon from './Icon'
 import Reveal from './Reveal.jsx'
 import './WeeklyAgenda.css'
@@ -150,29 +150,10 @@ const buildWeekDays = (schedule) => {
 function WeeklyAgenda({ schedule = [], variant = 'full' }) {
   const isCompact = variant === 'compact'
   const days = useMemo(() => buildWeekDays(schedule), [schedule])
-  const daysSignature = days.map((day) => day.weekday).join(',')
   const [activeIndex, setActiveIndex] = useState(0)
   const baseId = useId().replace(/:/g, '')
   const headingId = `week-agenda-title-${baseId}`
   const panelId = `week-agenda-panel-${baseId}`
-
-  // "Today" is resolved after mount so SSR/prerender keeps the initial day 0
-  // and does not cause a hydration mismatch.
-  useEffect(() => {
-    if (!daysSignature) {
-      return undefined
-    }
-
-    const todayWeekday = (new Date().getDay() + 6) % 7
-    const available = daysSignature.split(',').map(Number)
-    const todayPosition = available.indexOf(todayWeekday)
-    const nextIndex = todayPosition >= 0 ? todayPosition : 0
-    const frame = requestAnimationFrame(() => {
-      setActiveIndex((currentIndex) => (currentIndex === nextIndex ? currentIndex : nextIndex))
-    })
-
-    return () => cancelAnimationFrame(frame)
-  }, [daysSignature])
 
   const resolvedIndex = activeIndex < days.length ? activeIndex : 0
   const activeDay = days[resolvedIndex]
