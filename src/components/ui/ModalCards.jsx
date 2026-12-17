@@ -182,6 +182,9 @@ function ModalCards({
               className="modal-cards__image"
               src={activeCard.imageUrl}
               alt={activeCard.imageAlt ?? activeCard.title}
+              width="1600"
+              height="1067"
+              decoding="async"
               style={
                 activeCard.imagePosition ? { objectPosition: activeCard.imagePosition } : undefined
               }
