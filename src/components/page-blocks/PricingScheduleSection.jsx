@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import Icon from '../ui/Icon'
+import Reveal from '../ui/Reveal'
 import SectionHeading from '../ui/SectionHeading'
 
 function PricingScheduleSection({
@@ -111,11 +112,13 @@ function PricingScheduleSection({
         <div className="container">
           <div className="pricing__layout">
             <div>
-              <SectionHeading
-                level={headingLevel}
-                title={headingTitle}
-                description={headingDescription}
-              />
+              <Reveal>
+                <SectionHeading
+                  level={headingLevel}
+                  title={headingTitle}
+                  description={headingDescription}
+                />
+              </Reveal>
 
               {planGroups.length === 0 ? (
                 <p className="service__note">
@@ -124,22 +127,24 @@ function PricingScheduleSection({
                 </p>
               ) : null}
 
-              {planGroups.map((group) => (
-                <div key={group.key} className="pricing__group">
+              {planGroups.map((group, groupIndex) => (
+                <Reveal key={group.key} className="pricing__group" delay={groupIndex * 90}>
                   <GroupTitle className="pricing__group-title" id={group.id}>
                     {group.title}
                   </GroupTitle>
                   <div className="pricing__grid">
-                    {group.plans.map((plan) => {
+                    {group.plans.map((plan, planIndex) => {
                       const planLabel = normalizePlanName(plan.name)
 
                       if (plan.imageSrc) {
                         return (
-                          <button
+                          <Reveal
+                            as="button"
                             key={plan.name}
                             type="button"
                             className="price-card price-card--image"
-                                            onClick={() =>
+                            delay={planIndex * 80}
+                            onClick={() =>
                               setLightbox({ src: plan.imageSrc, alt: `Tarifa ${planLabel}` })
                             }
                             aria-label={`Ver tarifa ${planLabel} en grande`}
@@ -154,27 +159,32 @@ function PricingScheduleSection({
                               Ver tarifa
                               <Icon name="expand" size={16} />
                             </span>
-                          </button>
+                          </Reveal>
                         )
                       }
 
                       return (
-                        <article key={plan.name} className="price-card">
+                        <Reveal
+                          as="article"
+                          key={plan.name}
+                          className="price-card"
+                          delay={planIndex * 80}
+                        >
                           <span className="price-card__name">{planLabel}</span>
                           <span className="price-card__price">{plan.price || 'Consultar'}</span>
                           <p className="price-card__details">
                             {plan.details || 'Consulta las condiciones en el gimnasio.'}
                           </p>
-                        </article>
+                        </Reveal>
                       )
                     })}
                   </div>
-                </div>
+                </Reveal>
               ))}
             </div>
 
             <div>
-              <div className="schedule">
+              <Reveal className="schedule" delay={80}>
                 <div className="schedule__header">
                   <Icon name="clock" size={18} />
                   Horarios de apertura
@@ -190,8 +200,12 @@ function PricingScheduleSection({
                     </div>
                   ))}
                 </div>
-              </div>
-              {pricingPolicy ? <p className="service__note">{pricingPolicy}</p> : null}
+              </Reveal>
+              {pricingPolicy ? (
+                <Reveal as="p" className="service__note" delay={160}>
+                  {pricingPolicy}
+                </Reveal>
+              ) : null}
             </div>
           </div>
         </div>

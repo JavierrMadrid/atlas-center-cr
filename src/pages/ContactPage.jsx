@@ -1,6 +1,7 @@
 import ContactForm from '../components/forms/ContactForm'
 import Icon from '../components/ui/Icon'
 import PageShell from '../components/layout/PageShell'
+import Reveal from '../components/ui/Reveal'
 import SectionHeading from '../components/ui/SectionHeading'
 import { toTelHref } from '../utils/phone'
 
@@ -15,19 +16,21 @@ function ContactPage({ content }) {
     <PageShell>
       <section className="section">
         <div className="container">
-          <SectionHeading
-            level="h1"
-            title="Contacta con tu gimnasio en Ciudad Real"
-          />
+          <Reveal>
+            <SectionHeading
+              level="h1"
+              title="Contacta con tu gimnasio en Ciudad Real"
+            />
+          </Reveal>
 
           <div className="contact__grid">
             <div className="contact__info">
-              <div className="contact__block">
+              <Reveal className="contact__block" delay={0}>
                 <h2>Dónde estamos</h2>
                 <p>{contactPage.address}</p>
-              </div>
+              </Reveal>
 
-              <div className="contact__block">
+              <Reveal className="contact__block" delay={80}>
                 <h2>Teléfonos</h2>
                 {contactPage.phones.length > 0 ? (
                   <ul className="contact__phone-list">
@@ -47,16 +50,16 @@ function ContactPage({ content }) {
                 ) : (
                   <p>Escríbenos por el formulario y te llamamos.</p>
                 )}
-              </div>
+              </Reveal>
 
-              <div className="contact__block">
+              <Reveal className="contact__block" delay={160}>
                 <h2>Email</h2>
                 <p>
                   <a href={`mailto:${contactPage.email}`}>{contactPage.email}</a>
                 </p>
-              </div>
+              </Reveal>
 
-              <div className="contact__block">
+              <Reveal className="contact__block" delay={240}>
                 <h2>Horarios</h2>
                 {schedule.length > 0 ? (
                   <div className="schedule">
@@ -72,9 +75,9 @@ function ContactPage({ content }) {
                 ) : (
                   <p>Consúltanos por teléfono o por el formulario.</p>
                 )}
-              </div>
+              </Reveal>
 
-              <div className="contact__map">
+              <Reveal className="contact__map" delay={320}>
                 <iframe
                   title="Mapa del gimnasio Atlas Center"
                   src={contactPage.mapEmbedUrl}
@@ -90,17 +93,17 @@ function ContactPage({ content }) {
                   Cómo llegar en Google Maps
                   <Icon name="arrowRight" size={16} />
                 </a>
-              </div>
+              </Reveal>
             </div>
 
-            <div className="contact__form-wrap">
+            <Reveal className="contact__form-wrap" delay={80}>
               <h2>Escríbenos</h2>
               <p>Te respondemos con la mejor opción según tus objetivos y horario.</p>
               <ContactForm
                 formspreeEndpoint={contactPage.formspreeEndpoint}
                 minSubmitDelayMs={contactPage.antiSpamMinSubmitDelayMs}
               />
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
