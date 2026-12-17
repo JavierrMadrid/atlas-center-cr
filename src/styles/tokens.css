@@ -96,8 +96,8 @@
   --glass-blur: blur(20px) saturate(160%);
 
   /* Glow / halo del acento (siempre verde de la paleta) -------------------- */
-  --glow-accent: rgba(125, 170, 79, 0.32);
-  --glow-accent-soft: rgba(125, 170, 79, 0.16);
+  --glow-accent: rgba(125, 170, 79, 0.2);
+  --glow-accent-soft: rgba(125, 170, 79, 0.09);
 
   --danger: #e08a7a;
 

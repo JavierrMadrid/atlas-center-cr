@@ -4,7 +4,6 @@ import EditorialSection from '../components/page-blocks/EditorialSection'
 import HeroSection from '../components/page-blocks/HeroSection'
 import PageShell from '../components/layout/PageShell'
 import PhysioHomeSection from '../components/page-blocks/PhysioHomeSection'
-import StorySection from '../components/page-blocks/StorySection'
 import TrainersSection from '../components/page-blocks/TrainersSection'
 import TrainingSection from '../components/page-blocks/TrainingSection'
 import ValueStrip from '../components/page-blocks/ValueStrip'
@@ -52,7 +51,6 @@ function HomePage({ content }) {
         <ValueStrip />
         <TrainingSection programs={trainingPrograms} />
         <CarouselSection images={carouselImages} />
-        <StorySection />
         <PhysioHomeSection prices={physiotherapyPrices} />
         <WeeklyAgenda schedule={content.schedule} variant="compact" />
         <TrainersSection

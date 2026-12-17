@@ -3,7 +3,6 @@ import { useEffect } from 'react'
 const SPOTLIGHT_SELECTOR = [
   '[data-spotlight]',
   '.price-card',
-  '.modalities__card',
   '.mini-card',
   '.service__block--card',
   '.contact__block',

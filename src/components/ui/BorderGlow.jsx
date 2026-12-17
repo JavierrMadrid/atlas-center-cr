@@ -65,12 +65,12 @@ const BorderGlow = ({
   glowColor = '84 60 45',
   backgroundColor = 'var(--ink-850)',
   borderRadius = 20,
-  glowRadius = 32,
-  glowIntensity = 0.75,
+  glowRadius = 28,
+  glowIntensity = 0.45,
   coneSpread = 24,
   animated = false,
   colors = ['#7daa4f', '#4d7c28', '#9cc26a'],
-  fillOpacity = 0.34,
+  fillOpacity = 0.2,
 }) => {
   const cardRef = useRef(null)
 

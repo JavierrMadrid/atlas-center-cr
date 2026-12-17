@@ -1,5 +1,4 @@
 import BorderGlow from '../ui/BorderGlow'
-import FiveOrbs from '../ui/FiveOrbs'
 import { RouteLink } from '../ui/RouteLink'
 import Icon from '../ui/Icon'
 import SplitFlapText from '../ui/SplitFlapText'
@@ -60,7 +59,6 @@ function HeroSection({ brand }) {
               {brand.secondaryActionLabel || 'Consulta tarifas'}
             </RouteLink>
           </div>
-          <FiveOrbs />
         </div>
 
         <BorderGlow
@@ -69,8 +67,8 @@ function HeroSection({ brand }) {
           glowColor="84 60 45"
           backgroundColor="var(--ink-850)"
           borderRadius={20}
-          glowRadius={36}
-          glowIntensity={0.8}
+          glowRadius={30}
+          glowIntensity={0.5}
           coneSpread={24}
           colors={['#7daa4f', '#4d7c28', '#9cc26a']}
         >

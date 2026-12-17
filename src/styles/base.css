@@ -67,11 +67,11 @@ body::after {
   z-index: -3;
   pointer-events: none;
   background:
-    radial-gradient(40% 45% at 18% 20%, rgba(125, 170, 79, 0.15), transparent 70%),
-    radial-gradient(42% 48% at 82% 12%, rgba(93, 104, 110, 0.2), transparent 72%),
-    radial-gradient(46% 50% at 70% 86%, rgba(42, 106, 19, 0.12), transparent 74%),
-    radial-gradient(38% 42% at 10% 84%, rgba(60, 69, 74, 0.18), transparent 72%);
-  opacity: 0.9;
+    radial-gradient(40% 45% at 18% 20%, rgba(125, 170, 79, 0.07), transparent 70%),
+    radial-gradient(42% 48% at 82% 12%, rgba(93, 104, 110, 0.14), transparent 72%),
+    radial-gradient(46% 50% at 70% 86%, rgba(42, 106, 19, 0.055), transparent 74%),
+    radial-gradient(38% 42% at 10% 84%, rgba(60, 69, 74, 0.12), transparent 72%);
+  opacity: 0.72;
   transform: translate3d(0, 0, 0) scale(1.08);
   animation: atlasAurora 42s ease-in-out infinite alternate;
   will-change: transform;
