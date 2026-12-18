@@ -5,7 +5,7 @@ import { toTelHref, toWhatsAppHref } from '../../utils/phone'
 import { getOpeningStatus } from '../../utils/openingStatus'
 
 function ContactFloating({ contact, schedule }) {
-  const [collapsed, setCollapsed] = useState(true)
+  const [collapsed, setCollapsed] = useState(false)
   const [openingStatus, setOpeningStatus] = useState(null)
 
   useEffect(() => {

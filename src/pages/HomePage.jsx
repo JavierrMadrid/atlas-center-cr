@@ -8,6 +8,7 @@ import TrainersSection from '../components/page-blocks/TrainersSection'
 import TrainingSection from '../components/page-blocks/TrainingSection'
 import ValueStrip from '../components/page-blocks/ValueStrip'
 import Icon from '../components/ui/Icon'
+import SectionRail from '../components/ui/SectionRail'
 import WeeklyAgenda from '../components/ui/WeeklyAgenda'
 
 function HomePage({ content }) {
@@ -57,9 +58,12 @@ function HomePage({ content }) {
           trainers={trainers}
           headingTitle="El equipo"
           viewAll
+          layout="spread"
         />
         <EditorialSection />
       </PageShell>
+
+      <SectionRail />
 
       <button
         type="button"

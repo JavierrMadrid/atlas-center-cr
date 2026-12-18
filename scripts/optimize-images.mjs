@@ -4,8 +4,7 @@
  *
  * Los originales (JPG/PNG de varias MB) viven fuera de public/ para no viajar en
  * cada deploy: el sitio solo sirve los .webp generados aquí.
- * Máximo 1600px de ancho para fotos generales, 1400px para logos.
- * Las tarifas ya no son imágenes: se renderizan como fichas HTML/CSS.
+ * Máximo 1600px de ancho para fotos generales, 1400px para logos y tarifas.
  */
 
 import sharp from 'sharp'
@@ -20,15 +19,11 @@ const sourceDir = join(rootDir, 'source-assets', 'imagenes')
 const outDir = join(rootDir, 'public', 'imagenes')
 
 const QUALITY_PHOTO = 82
-const QUALITY_UI = 88 // logos, iconos
+const QUALITY_UI = 88 // logos, tarifas, iconos
 const MAX_W_PHOTO = 1600
 const MAX_W_UI = 1400
 
-const isUiImage = (filePath) => /logo|equipo/i.test(filePath)
-
-// source-assets/imagenes/tarifas conserva los carteles antiguos como archivo,
-// pero ya no se publican: no se regeneran sus WebP.
-const isArchivedTarifa = (filePath) => /(^|[\\/])tarifas[\\/]/i.test(filePath)
+const isUiImage = (filePath) => /tarifas|logo|equipo/i.test(filePath)
 
 async function listImages(dir) {
   const entries = await readdir(dir, { withFileTypes: true })
@@ -60,11 +55,6 @@ for (const file of files) {
   const ext = extname(file)
   const rel = relative(sourceDir, file)
   const webpPath = join(outDir, rel.slice(0, -ext.length) + '.webp')
-
-  if (isArchivedTarifa(rel)) {
-    skipped++
-    continue
-  }
 
   const ui = isUiImage(file)
   const quality = ui ? QUALITY_UI : QUALITY_PHOTO

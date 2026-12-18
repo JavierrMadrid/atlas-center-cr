@@ -89,27 +89,21 @@ const defaultLegalItems = [
   },
 ]
 
-const DEFAULT_PRICING_POLICY = 'Todos los bonos se deben gastar en un plazo máximo de 30 días.'
-
-const contactPagePhones = safeArray(localAdminPanel.contactPage?.phones)
-const contactPhonePhones = safeArray(localAdminPanel.contact?.phones)
-const phones = contactPagePhones.length
-  ? contactPagePhones
-  : contactPhonePhones.length
-    ? contactPhonePhones
-    : defaultContactPage.phones
-
 export const localAdminContent = {
   brand: { ...defaultBrand, ...localAdminPanel.brand },
   contact: {
     ...defaultContact,
     ...localAdminPanel.contact,
-    phones,
+    phones: safeArray(localAdminPanel.contact?.phones).length
+      ? safeArray(localAdminPanel.contact?.phones)
+      : defaultContact.phones,
   },
   contactPage: {
     ...defaultContactPage,
     ...localAdminPanel.contactPage,
-    phones,
+    phones: safeArray(localAdminPanel.contactPage?.phones).length
+      ? safeArray(localAdminPanel.contactPage?.phones)
+      : defaultContactPage.phones,
     mapEmbedUrl: normalizeMapEmbedUrl(
       localAdminPanel.contactPage?.mapEmbedUrl ?? defaultContactPage.mapEmbedUrl,
       localAdminPanel.contactPage?.address ?? defaultContactPage.address,
@@ -120,7 +114,9 @@ export const localAdminContent = {
   trainers: safeArray(localAdminPanel.trainers),
   pricingPlans: safeArray(localAdminPanel.pricingPlans),
   physiotherapyPrices: safeArray(localAdminPanel.physiotherapyPrices),
-  pricingPolicy: localAdminPanel.pricingPolicy ?? DEFAULT_PRICING_POLICY,
+  pricingPolicy:
+    localAdminPanel.pricingPolicy ??
+    'Todos los bonos se deben gastar en un plazo máximo de 30 días.',
   schedule: safeArray(localAdminPanel.schedule),
   legalItems: safeArray(localAdminPanel.legalItems).length
     ? safeArray(localAdminPanel.legalItems)
