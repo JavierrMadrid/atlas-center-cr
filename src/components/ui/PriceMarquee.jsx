@@ -45,21 +45,33 @@ function renderCard(card) {
   )
 }
 
-function PriceMarquee({ prices, variant = 'grid', className = '' }) {
+function PriceMarquee({ prices, duration = 22, variant = 'marquee', className = '' }) {
   const cards = buildCards(prices)
 
   if (cards.length === 0) {
     return null
   }
 
-  const displayVariant = variant === 'row' ? 'row' : 'grid'
+  if (variant === 'grid' || variant === 'row') {
+    return (
+      <div
+        className={`price-marquee price-marquee--${variant} ${className}`.trim()}
+        aria-label="Precios de fisioterapia"
+      >
+        {cards.map(renderCard)}
+      </div>
+    )
+  }
+
+  const loop = [...cards, ...cards]
 
   return (
     <div
-      className={`price-marquee price-marquee--${displayVariant} ${className}`.trim()}
+      className={`price-marquee ${className}`.trim()}
+      style={{ '--marquee-duration': `${duration}s` }}
       aria-label="Precios de fisioterapia"
     >
-      {cards.map(renderCard)}
+      <div className="price-marquee__track">{loop.map(renderCard)}</div>
     </div>
   )
 }

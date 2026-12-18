@@ -84,9 +84,7 @@ const extractHelmetTags = (markup) => {
 
   collectAndStrip(/<meta[^>]*\/?>/gi)
   collectAndStrip(/<link[^>]*\/?>/gi)
-  // El JSON-LD se queda dentro de #root (antes de <main>): React 19 no
-  // hoistea los <script type="application/ld+json"> a <head>, por lo que
-  // sacarlo de ahí provocaba un mismatch de hidratación en todas las rutas.
+  collectAndStrip(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi)
 
   return { collected, cleaned }
 }

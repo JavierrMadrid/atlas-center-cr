@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { LayoutGroup, motion, useReducedMotion } from 'motion/react'
+import GlowMedia from './GlowMedia'
 import Icon from './Icon'
+import TiltMedia from './TiltMedia'
 import './ModalCards.css'
 
 const SPEED_PRESETS = {
@@ -182,9 +184,6 @@ function ModalCards({
               className="modal-cards__image"
               src={activeCard.imageUrl}
               alt={activeCard.imageAlt ?? activeCard.title}
-              width="1600"
-              height="1067"
-              decoding="async"
               style={
                 activeCard.imagePosition ? { objectPosition: activeCard.imagePosition } : undefined
               }
@@ -249,17 +248,21 @@ function ModalCards({
                 onKeyDown={(event) => handleCardKeyDown(event, card)}
               >
                 {card.imageUrl ? (
-                  <img
-                    src={card.imageUrl}
-                    alt={card.imageAlt ?? `Imagen de ${card.title}`}
-                    loading="lazy"
-                    decoding="async"
-                    width="1600"
-                    height="1067"
-                    style={
-                      card.imagePosition ? { objectPosition: card.imagePosition } : undefined
-                    }
-                  />
+                  <GlowMedia className="modalities__glow" variant="fill">
+                    <TiltMedia>
+                      <img
+                        src={card.imageUrl}
+                        alt={card.imageAlt ?? `Imagen de ${card.title}`}
+                        loading="lazy"
+                        decoding="async"
+                        width="1600"
+                        height="1067"
+                        style={
+                          card.imagePosition ? { objectPosition: card.imagePosition } : undefined
+                        }
+                      />
+                    </TiltMedia>
+                  </GlowMedia>
                 ) : null}
                 <span className="modal-card__expand" aria-hidden="true">
                   <Icon name="expand" size={14} />

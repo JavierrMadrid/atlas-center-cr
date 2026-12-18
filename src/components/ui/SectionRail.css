@@ -1,0 +1,119 @@
+/* ============================================================================
+   Atlas Center - Home section rail with scroll-spy
+   Fixed glass rail on the right, desktop only, dots + hover/focus labels.
+   ========================================================================== */
+
+.section-rail {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .section-rail {
+    position: fixed;
+    top: calc(50% - 5rem);
+    right: 1.25rem;
+    z-index: calc(var(--z-contact) - 1);
+    display: block;
+    pointer-events: none;
+    transform: translateY(-50%);
+  }
+}
+
+.section-rail__list {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+  padding: 0.375rem;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--elevation-rest);
+  list-style: none;
+}
+
+.section-rail__item {
+  display: flex;
+}
+
+.section-rail__link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-pill);
+  color: var(--text-soft);
+  pointer-events: auto;
+}
+
+.section-rail__link:focus-visible {
+  background: var(--glass-bg-strong);
+}
+
+.section-rail__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.section-rail__link:hover .section-rail__dot,
+.section-rail__link:focus-visible .section-rail__dot {
+  background: var(--text);
+}
+
+.section-rail__link.is-active .section-rail__dot {
+  background: var(--accent);
+  box-shadow:
+    0 0 0 3px var(--glow-accent-soft),
+    0 0 10px var(--glow-accent);
+}
+
+.section-rail__label {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 0.5rem);
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--elevation-rest);
+  color: var(--heading);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(4px, -50%);
+  pointer-events: none;
+}
+
+.section-rail__link:hover .section-rail__label,
+.section-rail__link:focus-visible .section-rail__label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.section-rail__link.is-active .section-rail__label {
+  color: var(--accent-300);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .section-rail__dot {
+    transition:
+      background-color var(--dur-hover) var(--ease-spring),
+      box-shadow var(--dur-hover) var(--ease-spring);
+  }
+
+  .section-rail__label {
+    transition:
+      opacity var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
+  }
+}

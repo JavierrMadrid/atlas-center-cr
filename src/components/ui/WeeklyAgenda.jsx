@@ -1,16 +1,16 @@
-import { useId, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useState } from 'react'
 import Icon from './Icon'
 import Reveal from './Reveal.jsx'
 import './WeeklyAgenda.css'
 
 const WEEKDAYS = [
-  { weekday: 0, short: 'Lun', name: 'Lunes' },
-  { weekday: 1, short: 'Mar', name: 'Martes' },
-  { weekday: 2, short: 'Mié', name: 'Miércoles' },
-  { weekday: 3, short: 'Jue', name: 'Jueves' },
-  { weekday: 4, short: 'Vie', name: 'Viernes' },
-  { weekday: 5, short: 'Sáb', name: 'Sábado' },
-  { weekday: 6, short: 'Dom', name: 'Domingo' },
+  { weekday: 0, initial: 'L', name: 'Lunes' },
+  { weekday: 1, initial: 'M', name: 'Martes' },
+  { weekday: 2, initial: 'X', name: 'Miércoles' },
+  { weekday: 3, initial: 'J', name: 'Jueves' },
+  { weekday: 4, initial: 'V', name: 'Viernes' },
+  { weekday: 5, initial: 'S', name: 'Sábado' },
+  { weekday: 6, initial: 'D', name: 'Domingo' },
 ]
 
 const DAY_ALIASES = {
@@ -134,7 +134,7 @@ const buildWeekDays = (schedule) => {
         const definition = WEEKDAYS[weekday]
         byWeekday.set(weekday, {
           weekday,
-          short: definition.short,
+          initial: definition.initial,
           name: definition.name,
           chips: [...chips],
         })
@@ -150,10 +150,29 @@ const buildWeekDays = (schedule) => {
 function WeeklyAgenda({ schedule = [], variant = 'full' }) {
   const isCompact = variant === 'compact'
   const days = useMemo(() => buildWeekDays(schedule), [schedule])
+  const daysSignature = days.map((day) => day.weekday).join(',')
   const [activeIndex, setActiveIndex] = useState(0)
   const baseId = useId().replace(/:/g, '')
   const headingId = `week-agenda-title-${baseId}`
   const panelId = `week-agenda-panel-${baseId}`
+
+  // "Today" is resolved after mount so SSR/prerender keeps the initial day 0
+  // and does not cause a hydration mismatch.
+  useEffect(() => {
+    if (!daysSignature) {
+      return undefined
+    }
+
+    const todayWeekday = (new Date().getDay() + 6) % 7
+    const available = daysSignature.split(',').map(Number)
+    const todayPosition = available.indexOf(todayWeekday)
+    const nextIndex = todayPosition >= 0 ? todayPosition : 0
+    const frame = requestAnimationFrame(() => {
+      setActiveIndex((currentIndex) => (currentIndex === nextIndex ? currentIndex : nextIndex))
+    })
+
+    return () => cancelAnimationFrame(frame)
+  }, [daysSignature])
 
   const resolvedIndex = activeIndex < days.length ? activeIndex : 0
   const activeDay = days[resolvedIndex]
@@ -189,7 +208,7 @@ function WeeklyAgenda({ schedule = [], variant = 'full' }) {
               onClick={() => setActiveIndex(index)}
             >
               <span className="week-agenda__day-letter" aria-hidden="true">
-                {day.short}
+                {day.initial}
               </span>
               <span className="sr-only">{day.name}</span>
             </button>

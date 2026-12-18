@@ -25,8 +25,8 @@ function GalleryLightbox({ items, index, onClose, onPrev, onNext }) {
     }
 
     const handleClose = () => onClose()
-    // Esc: interceptamos cancel para cerrar nosotros el diálogo con el estado
-    // de React en lugar de dejar que el navegador lo cierre por su cuenta.
+    // Esc: interceptamos cancel para que el lightbox siga en el DOM durante el
+    // snapshot "viejo" de la View Transition al cerrar.
     const handleCancel = (event) => {
       event.preventDefault()
       onClose()
@@ -109,6 +109,7 @@ function GalleryLightbox({ items, index, onClose, onPrev, onNext }) {
             width="1200"
             height="800"
             decoding="async"
+            style={{ viewTransitionName: 'gallery-lightbox-media' }}
           />
           {active.caption ? (
             <figcaption className="gallery-lightbox__caption">{active.caption}</figcaption>
