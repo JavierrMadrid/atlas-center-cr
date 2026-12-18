@@ -231,7 +231,7 @@ const DEFAULT_FISIOTERAPIA_PRICE_ANSWER =
   'La sesión suelta cuesta 35 € para socios y 40 € para no socios. También ofrecemos bono de 5 sesiones por 150 € (socios) o 175 € (no socios).'
 
 const DEFAULT_TARIFAS_PRICE_ANSWER =
-  'Las tarifas de grupos reducidos empiezan en 50 € al mes (plan Basic) y llegan a 110 € (plan Olympo). La sala open va desde 50 € (Base) hasta 60 € (Plus).'
+  'Las tarifas de grupos reducidos empiezan en 50 € al mes (plan Basic) y llegan a 120 € (plan Olympo). La sala open va desde 50 € (Base) hasta 60 € (Plus).'
 
 const DEFAULT_PRICING_POLICY = 'Todos los bonos se deben gastar en un plazo máximo de 30 días.'
 

@@ -91,7 +91,7 @@
       "name": "Carlos",
       "profession": "Fisioterapia",
       "image": "/imagenes/equipo/carlos.webp",
-      "description": "Soy Carlos, fisioterapeuta graduado.\n\nComo tal, mi prioridad es ofrecerte una atención integral y 100% personalizada. Para poder darte el mejor enfoque terapéutico y adaptarme a lo que tu cuerpo necesita, me he especializado en:\n\n- **Terapia Manual**\n- **Terapia Invasiva Miofascial**\n- **Ejercicio Terapéutico**\n\n**¿En qué puedo ayudarte?**\nSi necesitas tratar una lesión reciente, buscas alivio para un dolor crónico o quieres mejorar tu movilidad y calidad de vida diaria, estaré encantado de evaluar tu caso y acompañarte en tu recuperación."
+      "description": "Soy Carlos, fisioterapeuta graduado.\n\nComo tal, mi prioridad es ofrecerte una atención integral. Para poder darte el mejor enfoque terapéutico y adaptarme a lo que tu cuerpo necesita, me he especializado en:\n\n- **Terapia Manual**\n- **Terapia Invasiva Miofascial**\n- **Ejercicio Terapéutico**\n\n**¿En qué puedo ayudarte?**\nSi necesitas tratar una lesión reciente, buscas alivio para un dolor crónico o quieres mejorar tu movilidad y calidad de vida diaria, estaré encantado de evaluar tu caso y acompañarte en tu recuperación."
     },
     {
       "name": "Patricia",
@@ -139,7 +139,7 @@
     },
     {
       "name": "Grupos reducidos - Olympo",
-      "price": "110 €",
+      "price": "120 €",
       "period": "/mes",
       "bonuses": "Sin límites",
       "features": [
