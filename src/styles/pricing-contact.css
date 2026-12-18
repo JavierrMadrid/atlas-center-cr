@@ -10,6 +10,7 @@
 }
 
 .page-intro__title {
+  font-family: var(--font-display);
   font-size: var(--fs-h1);
   text-transform: uppercase;
   max-width: 22ch;
@@ -36,11 +37,10 @@
 
 .pricing__group-title {
   font-family: var(--font-body);
-  font-size: var(--fs-micro);
-  font-weight: 800;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--accent);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: normal;
+  color: var(--text-soft);
   margin-bottom: var(--space-4);
 }
 
@@ -51,173 +51,101 @@
 }
 
 .price-card {
-  position: relative;
   display: grid;
   gap: var(--space-3);
   padding: var(--space-5);
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-container);
-  background: var(--glass-bg);
-  box-shadow: var(--elevation-rest);
-  transition:
-    border-color var(--dur-hover) var(--ease-spring),
-    background-color var(--dur-hover) var(--ease-spring),
-    box-shadow var(--dur-hover) var(--ease-spring),
-    transform var(--dur-hover) var(--ease-spring);
-}
-
-.price-card:hover {
-  border-color: var(--glass-border-strong);
-  box-shadow: var(--elevation-hover);
-  transform: translateY(-2px);
-}
-
-.price-card--image {
-  display: block;
-  width: 100%;
-  padding: 0;
-  overflow: hidden;
-  background: var(--glass-bg);
-  cursor: zoom-in;
-}
-
-.price-card--image img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1400 / 1549;
-  object-fit: cover;
-  display: block;
-  filter: brightness(0.94);
-  transition: filter 0.5s var(--ease-out);
-}
-
-@media (hover: hover) {
-  .price-card--image:hover {
-    transform: translateY(-2px);
-  }
-
-  .price-card--image:hover img {
-    filter: brightness(1);
-  }
-}
-
-.price-card--image .price-card__zoom {
-  position: absolute;
-  left: var(--space-4);
-  bottom: var(--space-4);
-  z-index: 1;
-  padding: 0.45rem 0.85rem;
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-pill);
-  background: var(--glass-bg-strong);
-  color: var(--paper);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  box-shadow: var(--elevation-rest);
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity var(--dur-hover) var(--ease-spring), transform var(--dur-hover) var(--ease-spring);
-}
-
-.price-card--image:hover .price-card__zoom,
-.price-card--image:focus-visible .price-card__zoom {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (hover: none) {
-  .price-card--image .price-card__zoom {
-    opacity: 1;
-    transform: none;
-  }
+  background: var(--surface);
+  box-shadow: none;
 }
 
 .price-card__name {
   font-family: var(--font-body);
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-soft);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--heading);
 }
 
 .price-card__price {
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 4vw, 3.4rem);
+  font-size: clamp(2.4rem, 3.4vw, 2.9rem);
   line-height: 0.95;
+  font-variant-numeric: tabular-nums;
   color: var(--heading);
-  letter-spacing: 0.01em;
+}
+
+.price-card__period {
+  margin-left: 0.25rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.price-card__bonuses {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2vw, 1.9rem);
+  line-height: 1;
+  color: var(--heading);
+}
+
+.price-card__features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.price-card__features li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-soft);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+
+.price-card__features li svg {
+  flex-shrink: 0;
+  color: var(--text-soft);
 }
 
 .price-card__details {
+  margin: 0;
   color: var(--text-soft);
   font-size: var(--fs-small);
   line-height: 1.55;
-  min-height: 3.2em;
-}
-
-.price-card__footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--border);
-}
-
-.price-card__zoom {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--accent);
-  font-size: var(--fs-micro);
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.price-card__zoom svg {
-  width: 16px;
-  height: 16px;
-}
-
-.price-card__zoom:hover {
-  color: var(--accent-strong);
 }
 
 /* Schedule ------------------------------------------------------------------------ */
 
 .schedule {
   margin-top: var(--space-7);
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-container);
-  background: var(--glass-bg);
-  box-shadow: var(--elevation-rest);
+  background: var(--surface);
+  box-shadow: none;
   overflow: hidden;
 }
 
 .schedule__header {
   padding: var(--space-4) var(--space-5);
-  border-bottom: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   gap: var(--space-3);
   color: var(--heading);
   font-family: var(--font-body);
   font-size: var(--fs-micro);
-  font-weight: 800;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
+  font-weight: 700;
 }
 
 .schedule__header svg {
   width: 18px;
   height: 18px;
-  color: var(--accent);
+  color: var(--text-soft);
 }
 
 .schedule__rows {
@@ -230,10 +158,11 @@
   justify-content: space-between;
   gap: var(--space-4);
   padding: var(--space-4) var(--space-5);
+  font-variant-numeric: tabular-nums;
 }
 
 .schedule__row + .schedule__row {
-  border-top: 1px solid var(--glass-border);
+  border-top: 1px solid var(--border);
 }
 
 .schedule__row-day {
@@ -264,24 +193,15 @@
 
 .mini-card {
   padding: var(--space-4);
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-container);
-  background: var(--glass-bg);
-  box-shadow: var(--elevation-rest);
-  transition:
-    border-color var(--dur-hover) var(--ease-spring),
-    box-shadow var(--dur-hover) var(--ease-spring),
-    transform var(--dur-hover) var(--ease-spring);
-}
-
-.mini-card:hover {
-  border-color: var(--glass-border-strong);
-  box-shadow: var(--elevation-hover);
-  transform: translateY(-2px);
+  background: var(--surface);
+  box-shadow: none;
 }
 
 .mini-card h3 {
-  font-size: 1.3rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
   text-transform: uppercase;
   margin-bottom: var(--space-2);
 }
@@ -295,19 +215,9 @@
   margin: 0;
   border-radius: var(--radius-container);
   overflow: hidden;
-  border: 1px solid var(--glass-border);
-  background: var(--glass-bg);
-  box-shadow: var(--elevation-rest);
-  transition:
-    border-color var(--dur-hover) var(--ease-spring),
-    box-shadow var(--dur-hover) var(--ease-spring),
-    transform var(--dur-hover) var(--ease-spring);
-}
-
-.service__figure:hover {
-  border-color: var(--glass-border-strong);
-  box-shadow: var(--elevation-hover);
-  transform: translateY(-2px);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: none;
 }
 
 .service__figure img {
@@ -320,28 +230,11 @@
   height: clamp(220px, 30vw, 340px);
 }
 
-/* Signature media figures wrap the photo in GlowMedia: the inner card owns the
-   hairline, glow and cursor-tracked border, so the outer figure keeps only its
-   sizing, rounded elevation and hover lift (no double border or shadow). */
-.service__figure:has(> .service__figure__glow) {
-  border: 0;
-  background: transparent;
-  overflow: visible;
-}
-
-.service__figure > .service__figure__glow {
-  box-shadow: none;
-}
-
-.service__figure:hover > .service__figure__glow {
-  border-color: var(--glass-border-strong);
-}
-
 .service__figure figcaption {
   padding: var(--space-3) var(--space-4);
   color: var(--text-soft);
   font-size: var(--fs-small);
-  border-top: 1px solid var(--glass-border);
+  border-top: 1px solid var(--border);
 }
 
 .service__block {
@@ -349,6 +242,7 @@
 }
 
 .service__block h2 {
+  font-family: var(--font-display);
   font-size: var(--fs-h2);
   text-transform: uppercase;
   margin-bottom: var(--space-4);
@@ -356,20 +250,10 @@
 
 .service__block--card {
   padding: var(--space-5);
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-container);
-  background: var(--glass-bg);
-  box-shadow: var(--elevation-rest);
-  transition:
-    border-color var(--dur-hover) var(--ease-spring),
-    box-shadow var(--dur-hover) var(--ease-spring),
-    transform var(--dur-hover) var(--ease-spring);
-}
-
-.service__block--card:hover {
-  border-color: var(--glass-border-strong);
-  box-shadow: var(--elevation-hover);
-  transform: translateY(-2px);
+  background: var(--surface);
+  box-shadow: none;
 }
 
 .service__list {
@@ -392,7 +276,8 @@
 }
 
 .program-card h3 {
-  font-size: var(--fs-h2);
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
   text-transform: uppercase;
 }
 
@@ -414,6 +299,7 @@
 }
 
 .service__intro-title {
+  font-family: var(--font-display);
   font-size: var(--fs-h3);
   text-transform: uppercase;
   margin-bottom: var(--space-3);
@@ -424,7 +310,8 @@
   font-weight: 700;
 }
 
-.service__note a:hover {
+.service__note a:hover,
+.service__note a:focus-visible {
   color: var(--accent-strong);
 }
 
@@ -443,6 +330,7 @@
 }
 
 .contact__block h2 {
+  font-family: var(--font-display);
   font-size: var(--fs-h3);
   text-transform: uppercase;
   margin-bottom: var(--space-3);
@@ -467,16 +355,18 @@
 }
 
 .contact__phone-list a:hover,
-.contact__block a:hover {
+.contact__block a:hover,
+.contact__phone-list a:focus-visible,
+.contact__block a:focus-visible {
   color: var(--accent);
 }
 
 .contact__map {
   margin-top: var(--space-5);
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-container);
-  background: var(--glass-bg);
-  box-shadow: var(--elevation-rest);
+  background: var(--surface);
+  box-shadow: none;
   overflow: hidden;
   min-height: 260px;
 }
@@ -499,29 +389,29 @@
   justify-content: center;
   gap: var(--space-2);
   padding: var(--space-3) var(--space-4);
-  border-top: 1px solid var(--glass-border);
-  background: var(--glass-bg);
+  border-top: 1px solid var(--border);
+  background: transparent;
   color: var(--accent);
   font-size: var(--fs-micro);
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 700;
   text-decoration: none;
 }
 
-.contact__map a.contact__map-link:hover {
+.contact__map a.contact__map-link:hover,
+.contact__map a.contact__map-link:focus-visible {
   color: var(--accent-strong);
 }
 
 .contact__form-wrap {
   padding: var(--space-5);
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-container);
-  background: var(--glass-bg);
-  box-shadow: var(--elevation-rest);
+  background: var(--surface);
+  box-shadow: none;
 }
 
 .contact__form-wrap h2 {
+  font-family: var(--font-display);
   font-size: var(--fs-h2);
   text-transform: uppercase;
   margin-bottom: var(--space-3);
@@ -543,29 +433,26 @@
   color: var(--ink-300);
   font-family: var(--font-body);
   font-size: var(--fs-micro);
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 700;
 }
 
 .field input,
 .field textarea {
   width: 100%;
   padding: 0.75rem 0.9rem;
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-field);
-  background: var(--glass-bg);
+  background: var(--ink-900);
   color: var(--ink-100);
   font-family: var(--font-body);
   font-size: 0.95rem;
   font-weight: 500;
   letter-spacing: 0;
   text-transform: none;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22);
+  box-shadow: none;
   transition:
-    border-color var(--dur-hover) var(--ease-spring),
-    box-shadow var(--dur-hover) var(--ease-spring),
-    background-color var(--dur-hover) var(--ease-spring);
+    border-color var(--dur-hover) var(--ease-out),
+    background-color var(--dur-hover) var(--ease-out);
 }
 
 .field textarea {
@@ -598,8 +485,14 @@
 .field textarea:focus {
   outline: none;
   border-color: var(--accent);
-  background: var(--glass-bg-strong);
-  box-shadow: 0 0 0 4px var(--glow-accent-soft);
+  background: var(--ink-800);
+  box-shadow: none;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .contact-form__feedback {
@@ -631,9 +524,9 @@
   align-items: flex-start;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-field);
-  background: var(--glass-bg);
+  background: var(--surface);
   color: var(--text-soft);
   font-family: var(--font-body);
   font-size: var(--fs-small);
@@ -642,13 +535,13 @@
   line-height: 1.5;
   text-transform: none;
   transition:
-    border-color var(--dur-hover) var(--ease-spring),
-    background-color var(--dur-hover) var(--ease-spring);
+    border-color var(--dur-hover) var(--ease-out),
+    background-color var(--dur-hover) var(--ease-out);
 }
 
 .contact-form__consent:focus-within {
-  border-color: var(--glass-border-strong);
-  background: var(--glass-bg-strong);
+  border-color: var(--border-strong);
+  background: var(--ink-800);
 }
 
 .contact-form__consent input {
@@ -669,80 +562,6 @@
   outline-offset: 2px;
 }
 
-/* Lightbox ----------------------------------------------------------------------------- */
-
-/* <dialog> en modo modal: el navegador lo pone en el top layer y deja el resto
-   del documento inerte. Aquí solo queda el encuadre visual. */
-.lightbox {
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  max-height: none;
-  margin: 0;
-  padding: var(--space-5);
-  border: 0;
-  background: var(--glass-bg-strong);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  color: inherit;
-  cursor: zoom-out;
-  overscroll-behavior: contain;
-}
-
-/* Ojo: display solo con [open]; si se pone a secas, el diálogo cerrado se
-   seguiría viendo porque el autor gana al display:none del user agent. */
-.lightbox[open] {
-  display: grid;
-  place-items: center;
-}
-
-.lightbox::backdrop {
-  overflow: hidden;
-  overscroll-behavior: contain;
-}
-
-.lightbox img {
-  max-width: min(92vw, 680px);
-  max-height: 90dvh;
-  object-fit: contain;
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-overlay);
-  cursor: default;
-  box-shadow: var(--elevation-overlay);
-}
-
-.lightbox__close {
-  position: fixed;
-  top: var(--space-4);
-  right: var(--space-5);
-  width: 3rem;
-  height: 3rem;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--glass-border-strong);
-  border-radius: var(--radius-pill);
-  background: var(--glass-bg-strong);
-  color: var(--heading);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  box-shadow: var(--elevation-rest);
-  cursor: pointer;
-  transition:
-    border-color var(--dur-hover) var(--ease-spring),
-    color var(--dur-hover) var(--ease-spring),
-    box-shadow var(--dur-hover) var(--ease-spring);
-}
-
-.lightbox__close:hover {
-  border-color: var(--accent);
-  box-shadow: var(--elevation-hover);
-}
-
-.lightbox__close svg {
-  width: 20px;
-  height: 20px;
-}
-
 /* Responsive ------------------------------------------------------------------------------- */
 
 @media (max-width: 1024px) {
@@ -758,11 +577,6 @@
     grid-template-columns: 1fr;
   }
 
-  .price-card--image {
-    max-width: 420px;
-    margin-inline: auto;
-  }
-
   .service__mini-grid,
   .programs__grid {
     grid-template-columns: 1fr;
@@ -776,15 +590,5 @@
 
   .schedule__row-hours {
     text-align: left;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .price-card:hover,
-  .price-card--image:hover,
-  .mini-card:hover,
-  .service__figure:hover,
-  .service__block--card:hover {
-    transform: none;
   }
 }

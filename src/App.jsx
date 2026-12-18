@@ -1,48 +1,22 @@
-import { Suspense, lazy, useEffect } from 'react'
+import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import SiteFooter from './components/layout/SiteFooter'
 import SiteHeader from './components/layout/SiteHeader'
 import ContactFloating from './components/layout/ContactFloating'
 import RouteSeo from './components/seo/RouteSeo'
 import { localAdminContent } from './config/localAdminContent'
-
-// Carga bajo demanda, pero con el mapa a mano: así podemos precargar la ruta
-// antes del clic y que la View Transition tenga contenido que capturar.
-const pageLoaders = {
-  '/': () => import('./pages/HomePage'),
-  '/equipo': () => import('./pages/TeamPage'),
-  '/fisioterapia': () => import('./pages/FisioterapiaPage'),
-  '/pilates': () => import('./pages/PilatesPage'),
-  '/tarifas-horarios': () => import('./pages/PricingPage'),
-  '/contacto': () => import('./pages/ContactPage'),
-}
-
-const HomePage = lazy(pageLoaders['/'])
-const PricingPage = lazy(pageLoaders['/tarifas-horarios'])
-const ContactPage = lazy(pageLoaders['/contacto'])
-const TeamPage = lazy(pageLoaders['/equipo'])
-const FisioterapiaPage = lazy(pageLoaders['/fisioterapia'])
-const PilatesPage = lazy(pageLoaders['/pilates'])
-const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
-
-const preloadRoute = (pathname) => {
-  const loader = pageLoaders[pathname]
-  if (loader) loader().catch(() => {})
-}
-
-const pathnameOf = (href) => {
-  try {
-    const url = new URL(href, window.location.origin)
-    return url.origin === window.location.origin ? url.pathname.replace(/\/+$/, '') || '/' : null
-  } catch {
-    return null
-  }
-}
+import HomePage from './pages/HomePage'
+import TeamPage from './pages/TeamPage'
+import FisioterapiaPage from './pages/FisioterapiaPage'
+import PilatesPage from './pages/PilatesPage'
+import PricingPage from './pages/PricingPage'
+import ContactPage from './pages/ContactPage'
+import NotFoundPage from './pages/NotFoundPage'
 
 const HEADER_OFFSET_PX = 88
 
-// Las rutas son lazy: tras navegar, el objetivo del hash puede tardar varios
-// frames en existir. Reintentamos en vez de desistir al primer frame.
+// El objetivo del hash puede tardar varios frames en existir; reintentamos en
+// vez de desistir al primer frame.
 const HASH_TARGET_MAX_FRAMES = 60
 
 const hasReducedMotionPreference = () =>
@@ -96,37 +70,7 @@ function ScrollToHash() {
   return null
 }
 
-// Precarga por intención: cuando el puntero entra en un enlace interno o el
-// foco llega a él, el trozo de esa ruta ya está en caché antes del clic.
-// También en reposo, para que el primer toque en móvil no dependa del hover.
-function useRoutePrefetch() {
-  useEffect(() => {
-    const onIntent = (event) => {
-      const anchor = event.target?.closest?.('a[href]')
-      if (!anchor) return
-      const pathname = pathnameOf(anchor.href)
-      if (pathname) preloadRoute(pathname)
-    }
-
-    document.addEventListener('pointerover', onIntent, { passive: true })
-    document.addEventListener('focusin', onIntent)
-
-    const idle = 'requestIdleCallback' in window
-      ? window.requestIdleCallback(() => Object.values(pageLoaders).forEach((load) => load().catch(() => {})), { timeout: 2500 })
-      : window.setTimeout(() => Object.values(pageLoaders).forEach((load) => load().catch(() => {})), 2000)
-
-    return () => {
-      document.removeEventListener('pointerover', onIntent)
-      document.removeEventListener('focusin', onIntent)
-      if ('cancelIdleCallback' in window) window.cancelIdleCallback(idle)
-      else window.clearTimeout(idle)
-    }
-  }, [])
-}
-
 function App() {
-  useRoutePrefetch()
-
   const { brand, contact, contactPage, legalItems, schedule } = localAdminContent
 
   return (
@@ -145,20 +89,18 @@ function App() {
       <RouteSeo brand={brand} contactPage={contactPage} schedule={schedule} />
 
       <main className="site-main" id="contenido" tabIndex={-1}>
-        <Suspense fallback={<div className="main-loading" role="status">Cargando contenido...</div>}>
-          <Routes>
-            <Route path="/" element={<HomePage content={localAdminContent} />} />
-            <Route path="/equipo" element={<TeamPage content={localAdminContent} />} />
-            <Route path="/fisioterapia" element={<FisioterapiaPage content={localAdminContent} />} />
-            <Route path="/pilates" element={<PilatesPage />} />
-            <Route path="/pilates-zenn" element={<Navigate to="/pilates" replace />} />
-            <Route path="/pilates-yoga" element={<Navigate to="/pilates" replace />} />
-            <Route path="/tarifas-horarios" element={<PricingPage content={localAdminContent} />} />
-            <Route path="/contacto" element={<ContactPage content={localAdminContent} />} />
-            <Route path="/404" element={<NotFoundPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </Suspense>
+        <Routes>
+          <Route path="/" element={<HomePage content={localAdminContent} />} />
+          <Route path="/equipo" element={<TeamPage content={localAdminContent} />} />
+          <Route path="/fisioterapia" element={<FisioterapiaPage content={localAdminContent} />} />
+          <Route path="/pilates" element={<PilatesPage />} />
+          <Route path="/pilates-zenn" element={<Navigate to="/pilates" replace />} />
+          <Route path="/pilates-yoga" element={<Navigate to="/pilates" replace />} />
+          <Route path="/tarifas-horarios" element={<PricingPage content={localAdminContent} />} />
+          <Route path="/contacto" element={<ContactPage content={localAdminContent} />} />
+          <Route path="/404" element={<NotFoundPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
       </main>
 
       <SiteFooter

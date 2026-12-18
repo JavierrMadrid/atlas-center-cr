@@ -1,15 +1,13 @@
 /* ============================================================================
    Atlas Center - Weekly opening-hours agenda
-   Tira semanal interactiva (L M X J V S) con chips de horario reales.
+   Tira semanal interactiva con chips de horario reales.
    ========================================================================== */
 
 .week-agenda {
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-container);
-  background: var(--glass-bg);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  box-shadow: var(--elevation-rest);
+  background: var(--surface);
+  box-shadow: none;
   overflow: hidden;
 }
 
@@ -30,14 +28,14 @@
   justify-content: center;
   gap: var(--space-3);
   padding: var(--space-4) var(--space-5);
-  border-bottom: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--border);
   color: var(--heading);
   text-align: center;
 }
 
 .week-agenda__icon {
   display: inline-flex;
-  color: var(--accent);
+  color: var(--text-soft);
 }
 
 .week-agenda__icon svg {
@@ -46,6 +44,7 @@
 }
 
 .week-agenda__title {
+  font-family: var(--font-display);
   font-size: clamp(1.2rem, 1.5vw, 1.4rem);
   text-transform: uppercase;
 }
@@ -64,42 +63,36 @@
   appearance: none;
   display: grid;
   place-items: center;
-  flex: 1 1 3rem;
-  max-width: 4.25rem;
-  min-height: 3rem;
-  padding: var(--space-2);
-  border: 1px solid var(--glass-border);
+  flex: 1 1 3.5rem;
+  max-width: 4.75rem;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
   border-radius: var(--radius-field);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--ink-900);
   color: var(--text-soft);
-  font-family: var(--font-display);
-  font-size: 1.4rem;
-  line-height: 1;
-  letter-spacing: 0.04em;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.1;
   cursor: pointer;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
   transition:
-    color var(--dur-hover) var(--ease-spring),
-    border-color var(--dur-hover) var(--ease-spring),
-    background-color var(--dur-hover) var(--ease-spring),
-    box-shadow var(--dur-hover) var(--ease-spring),
-    transform var(--dur-hover) var(--ease-spring);
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
 }
 
-@media (hover: hover) {
-  .week-agenda__day:hover {
-    border-color: var(--glass-border-strong);
-    background: var(--glass-bg-strong);
-    color: var(--heading);
-  }
-}
-
-.week-agenda__day.is-active,
-.week-agenda__day[aria-expanded='true'] {
-  border-color: var(--accent);
-  background: linear-gradient(180deg, rgba(125, 170, 79, 0.15), rgba(125, 170, 79, 0.05));
+.week-agenda__day:hover,
+.week-agenda__day:focus-visible {
+  border-color: var(--border-strong);
+  background: var(--ink-800);
   color: var(--heading);
-  box-shadow: var(--elevation-rest), 0 0 16px -10px var(--glow-accent);
+}
+
+.week-agenda__day.is-active {
+  border-color: var(--accent);
+  background: var(--ink-800);
+  color: var(--heading);
 }
 
 .week-agenda__day-letter {
@@ -113,30 +106,15 @@
   justify-items: center;
   gap: var(--space-3);
   padding: var(--space-4) var(--space-5) var(--space-5);
-  border-top: 1px solid var(--glass-border);
+  border-top: 1px solid var(--border);
   text-align: center;
-  animation: week-agenda-panel-in var(--dur) var(--ease-out);
-}
-
-@keyframes week-agenda-panel-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 .week-agenda__panel-day {
   font-family: var(--font-body);
   font-size: var(--fs-micro);
-  font-weight: 800;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--accent);
+  font-weight: 700;
+  color: var(--text-soft);
 }
 
 .week-agenda__chips {
@@ -150,15 +128,14 @@
   display: inline-flex;
   align-items: center;
   padding: 0.45rem 0.85rem;
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  background: var(--glass-bg-strong);
-  box-shadow: var(--elevation-rest);
+  background: var(--ink-900);
+  box-shadow: none;
   color: var(--heading);
   font-family: var(--font-body);
   font-size: var(--fs-small);
   font-weight: 700;
-  letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -180,7 +157,7 @@
 
 .week-agenda--compact .week-agenda__day {
   min-height: 2.5rem;
-  font-size: 1.2rem;
+  font-size: 0.8125rem;
 }
 
 .week-agenda--compact .week-agenda__panel {
@@ -188,16 +165,3 @@
   gap: var(--space-2);
   padding: var(--space-3) var(--space-5) var(--space-4);
 }
-
-/* Reduced motion ----------------------------------------------------------- */
-
-@media (prefers-reduced-motion: reduce) {
-  .week-agenda__day {
-    transition: none;
-  }
-
-  .week-agenda__panel {
-    animation: none;
-  }
-}
-

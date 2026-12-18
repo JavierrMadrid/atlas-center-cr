@@ -1,21 +1,7 @@
 .glow-media {
   width: 100%;
-}
-
-.glow-media > .border-glow-inner {
-  border-radius: inherit;
   overflow: hidden;
-}
-
-/* Hairline de vidrio sobre la imagen, coherente con el resto de superficies. */
-.glow-media > .border-glow-inner::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 1px var(--glass-border, rgba(255, 255, 255, 0.09));
-  pointer-events: none;
+  border-radius: var(--radius-container, 20px);
 }
 
 .glow-media img {
@@ -23,16 +9,13 @@
   width: 100%;
 }
 
-/* Absolutely fills its positioned parent (image as card background) */
+/* Absolutely fills its positioned parent (image as card background). */
 .glow-media--fill {
   position: absolute;
   inset: 0;
   width: auto;
   height: auto;
-}
-
-.glow-media--fill > .border-glow-inner {
-  height: 100%;
+  border-radius: inherit;
 }
 
 .glow-media--fill img {
